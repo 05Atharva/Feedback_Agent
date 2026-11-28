@@ -1,0 +1,9 @@
+{
+  "name": "ledgerly-tools",
+  "private": true,
+  "description": "Helpers available to every agent in both POCs (same tools for everyone).",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.56.1"
+  }
+}

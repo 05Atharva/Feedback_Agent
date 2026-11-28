@@ -1,0 +1,26 @@
+{
+  "name": "ledgerly-evaluation",
+  "private": true,
+  "description": "Metrics, token accounting, blinding and comparison for the Feedback Agent POCs.",
+  "type": "module",
+  "scripts": {
+    "build-agents": "node scripts/build-agents.mjs",
+    "measure": "node scripts/measure.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "blind": "node scripts/blind.mjs",
+    "compare": "node scripts/compare.mjs",
+    "seal-hash": "node scripts/seal-hash.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "chrome-launcher": "1.2.0",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "globals": "16.5.0",
+    "jscpd": "4.0.5",
+    "lighthouse": "12.8.2",
+    "playwright": "1.56.1",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.46.2"
+  }
+}

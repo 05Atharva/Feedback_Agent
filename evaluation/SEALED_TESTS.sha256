@@ -1,0 +1,10 @@
+bf4feaa3990123d18f89388117a682d9df8a357aea7342caf9f47707e874f4a7  (9 files)
+  package.json
+  playwright.config.ts
+  tests/api/budgets-summary.spec.ts
+  tests/api/categories.spec.ts
+  tests/api/transactions.spec.ts
+  tests/contract/testability.spec.ts
+  tests/e2e/flows.spec.ts
+  tests/e2e/quality.spec.ts
+  tests/helpers.ts
