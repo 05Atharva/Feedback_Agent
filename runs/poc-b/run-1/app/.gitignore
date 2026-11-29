@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+server/data/*.db
+server/data/*.db-*
+client/dist/
+.vite/
