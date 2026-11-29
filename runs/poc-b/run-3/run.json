@@ -1,0 +1,82 @@
+{
+  "runId": "poc-b-run-3",
+  "poc": "B",
+  "startedAt": "2026-11-29T12:05:59Z",
+  "finishedAt": "2026-11-29T12:43:46Z",
+  "agentCalls": [
+    {
+      "n": 1,
+      "agent": "backend-dev",
+      "purpose": "WP1 root scaffold + server",
+      "parallelGroup": 1,
+      "totalTokens": 127265,
+      "toolUses": 56,
+      "durationMs": 784658
+    },
+    {
+      "n": 2,
+      "agent": "frontend-dev",
+      "purpose": "WP2 client SPA",
+      "parallelGroup": 1,
+      "totalTokens": 150148,
+      "toolUses": 69,
+      "durationMs": 899849
+    },
+    {
+      "n": 3,
+      "agent": "frontend-dev",
+      "purpose": "continue: align vitest for root workspace tests",
+      "parallelGroup": 2,
+      "totalTokens": 158411,
+      "toolUses": 9,
+      "durationMs": 216210
+    },
+    {
+      "n": 4,
+      "agent": "feedback-reviewer",
+      "purpose": "review round 1",
+      "parallelGroup": 3,
+      "totalTokens": 35906,
+      "toolUses": 11,
+      "durationMs": 158943
+    },
+    {
+      "n": 5,
+      "agent": "frontend-dev",
+      "purpose": "polish: code split, test noise, sidebar",
+      "parallelGroup": 4,
+      "totalTokens": 28094,
+      "toolUses": 9,
+      "durationMs": 176907
+    },
+    {
+      "n": 6,
+      "agent": "backend-dev",
+      "purpose": "polish: DECISIONS/README merge, message grammar",
+      "parallelGroup": 4,
+      "totalTokens": 25961,
+      "toolUses": 11,
+      "durationMs": 58023
+    }
+  ],
+  "feedbackRounds": 1,
+  "feedbackHistory": [
+    {
+      "round": 1,
+      "verdict": "PASS",
+      "blocker": 0,
+      "major": 0,
+      "minor": 2,
+      "nit": 1,
+      "accepted": 3,
+      "rejected": 0
+    }
+  ],
+  "selfReportedStatus": "complete",
+  "knownIssues": [
+    "CSV export uses LF line endings (RFC 4180 quoting otherwise)",
+    "npm run dev not exercised",
+    "WCAG contrast assessed visually only",
+    "npm audit advisories in dev dependencies"
+  ]
+}

@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased;
+  }
+  [inert] {
+    pointer-events: none;
+  }
+}
+
+/* One responsive row structure for the transactions list (no duplicated mobile/desktop DOM). */
+@layer components {
+  .txn-grid {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'date desc amount'
+      'type cat actions';
+    column-gap: 0.75rem;
+    row-gap: 0.375rem;
+    align-items: center;
+  }
+  .txn-date { grid-area: date; }
+  .txn-desc { grid-area: desc; }
+  .txn-cat { grid-area: cat; }
+  .txn-type { grid-area: type; }
+  .txn-amount { grid-area: amount; }
+  .txn-actions { grid-area: actions; }
+
+  @media (min-width: 768px) {
+    .txn-grid {
+      grid-template-columns: 6.5rem minmax(0, 1fr) 11rem 5.5rem 7rem 5rem;
+      grid-template-areas: 'date desc cat type amount actions';
+      row-gap: 0;
+    }
+  }
+}
