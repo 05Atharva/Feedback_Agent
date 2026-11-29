@@ -1,0 +1,32 @@
+{
+  "runId": "poc-a-run-2",
+  "poc": "A",
+  "startedAt": "2026-11-29T08:17:10Z",
+  "finishedAt": "2026-11-29T08:49:30Z",
+  "agentCalls": [
+    { "n": 1, "agent": "backend-dev", "purpose": "phase 0 scaffold workspaces + single npm install", "parallelGroup": 1,
+      "totalTokens": 22974, "toolUses": 8, "durationMs": 137988 },
+    { "n": 2, "agent": "backend-dev", "purpose": "phase 1a full server", "parallelGroup": 2,
+      "totalTokens": 103367, "toolUses": 41, "durationMs": 436692 },
+    { "n": 3, "agent": "frontend-dev", "purpose": "phase 1b full client SPA", "parallelGroup": 2,
+      "totalTokens": 147182, "toolUses": 62, "durationMs": 755183 },
+    { "n": 4, "agent": "backend-dev", "purpose": "fix SPA static serving (dot-segment path) + README/DECISIONS merge (continue)", "parallelGroup": 3,
+      "totalTokens": 113642, "toolUses": 7, "durationMs": 112960 },
+    { "n": 5, "agent": "qa-engineer", "purpose": "independent spec-driven QA pass (API + UI + scripts)", "parallelGroup": 3,
+      "totalTokens": 82393, "toolUses": 20, "durationMs": 430930 },
+    { "n": 6, "agent": "frontend-dev", "purpose": "client polish round: 409 double error, mobile filters, layout, code-split, a11y (continue)", "parallelGroup": 4,
+      "totalTokens": 172805, "toolUses": 17, "durationMs": 219988 },
+    { "n": 7, "agent": "backend-dev", "purpose": "docs only: append polish-round client decisions to DECISIONS.md (continue)", "parallelGroup": 4,
+      "totalTokens": 115266, "toolUses": 2, "durationMs": 10426 }
+  ],
+  "feedbackRounds": 0,
+  "selfReportedStatus": "complete",
+  "knownIssues": [
+    "Long budget category names truncate on the 375px dashboard (e.g. 'Dining…')",
+    "Firefox/Safari lack a native month picker; <input type=month> falls back to text",
+    "Transactions filter labels are 'Show' (type) and 'Group' (category) to avoid label collisions with form labels",
+    "No automated axe/contrast audit was run; contrast was checked by manual calculation",
+    "Node prints an SQLite ExperimentalWarning on server start",
+    "totalTokens for continued agents (n=4,6,7) appear cumulative per agent as reported by the usage line"
+  ]
+}
