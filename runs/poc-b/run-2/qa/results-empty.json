@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1a",
+    "name": "nav container + 4 links by accessible name",
+    "status": "PASS",
+    "evidence": "getByTestId('nav') > getByRole('link',{name}) x4: Dashboard, Transactions, Categories, Budgets"
+  },
+  {
+    "id": "1b",
+    "name": "each nav link navigates",
+    "status": "PASS",
+    "evidence": "Transactions->/transactions; Categories->/categories; Budgets->/budgets; Dashboard->/"
+  },
+  {
+    "id": "1c",
+    "name": "deep-link reload /categories and /budgets",
+    "status": "PASS",
+    "evidence": "/categories reload -> h1 Categories; /budgets reload -> h1 Budgets; /transactions reload -> h1 Transactions"
+  },
+  {
+    "id": "2a",
+    "name": "empty-state on dashboard",
+    "status": "PASS",
+    "evidence": "empty-state: \"No data yet Nothing has been recorded for this period. Record your first transaction to see spending charts, budgets and trends.\"; summary-income=$0.00"
+  },
+  {
+    "id": "2b",
+    "name": "empty-state on /transactions",
+    "status": "PASS",
+    "evidence": "empty-state: \"No transactions yet Create a category first, then record your first income or expense.\""
+  },
+  {
+    "id": "2c",
+    "name": "empty-state on /categories",
+    "status": "PASS",
+    "evidence": "empty-state: \"No categories yet Create categories such as Groceries or Salary to start organizing transactions.\""
+  },
+  {
+    "id": "2d",
+    "name": "empty-state on /budgets",
+    "status": "PASS",
+    "evidence": "empty-state: \"No budgets for November 2026 Add a budget to track how much you spend in a category this month.\""
+  },
+  {
+    "id": "2e",
+    "name": "Add transaction on empty DB offers no categories (no crash)",
+    "status": "PASS",
+    "evidence": "Category options: [\"Select a category\"]"
+  },
+  {
+    "id": "2f",
+    "name": "Add budget on empty DB shows hint (no categories)",
+    "status": "PASS",
+    "evidence": "dialog text: Add budget Budget for November 2026 Category Select a category Create an expense category first on the Categories page. Limit Monthly spending limit, e.g. 400.0"
+  },
+  {
+    "id": "console",
+    "name": "no uncaught page errors / console errors",
+    "status": "PASS",
+    "evidence": "none (excluding expected 4xx resource loads)"
+  }
+]
