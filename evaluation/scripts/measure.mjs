@@ -165,9 +165,10 @@ await astep('seededUi', async () => withServer('seeded.db', async (url, db) => {
   const routes = { dashboard: '/', transactions: '/transactions', categories: '/categories', budgets: '/budgets' };
 
   // screenshots for the blind judge
+  // Only our own <route>-<viewport>.png files are replaced: a run may keep its own screenshots here.
   const screens = join(runDir, 'screens');
-  rmSync(screens, { recursive: true, force: true });
   mkdirSync(screens, { recursive: true });
+  for (const name of Object.keys(routes)) for (const vp of ['desktop', 'mobile']) rmSync(join(screens, `${name}-${vp}.png`), { force: true });
   const browser = await chromium.launch();
   try {
   const consoleErrors = {};

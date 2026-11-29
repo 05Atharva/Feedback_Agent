@@ -8,7 +8,7 @@
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { join, relative } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { REPO, SEALED, readJson, walk } from './lib.mjs';
 
 const runsRoot = join(REPO, 'runs');
@@ -33,7 +33,9 @@ for (const run of runs) {
   const src = join(runsRoot, run);
   const dst = join(blindRoot, code);
   cpSync(join(src, 'app'), join(dst, 'app'), { recursive: true, filter: (p) => !SKIP.some((s) => p.split(/[\\/]/).includes(s)) && !p.endsWith('.db') });
-  if (existsSync(join(src, 'screens'))) cpSync(join(src, 'screens'), join(dst, 'screens'), { recursive: true });
+  // only the evaluator's 8 standard screenshots, never a run's own (which could differ between arms)
+  const EVAL_SHOT = /^(dashboard|transactions|categories|budgets)-(desktop|mobile)\.png$/;
+  if (existsSync(join(src, 'screens'))) cpSync(join(src, 'screens'), join(dst, 'screens'), { recursive: true, filter: (p) => p === join(src, 'screens') || EVAL_SHOT.test(basename(p)) });
   const met = readJson(join(src, 'metrics.json'), {});
   const s = met.steps ?? {};
   writeFileSync(join(dst, 'metrics.json'), JSON.stringify({

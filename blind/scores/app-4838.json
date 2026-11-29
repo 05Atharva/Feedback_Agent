@@ -1,0 +1,48 @@
+{
+  "app": "app-4838",
+  "scores": {
+    "ui_visual": {
+      "score": 4,
+      "evidence": "Clean dashboard: accent-bordered summary cards, donut with centre total, budget bars in category colours with 'Over budget by $X' text, and a trend subtitle. The transactions table uses a true minus sign and a full-width search with a labelled filter row beneath. Nits: the budgets page uses full-width single-column cards with '% used' placed below the stats, which looks stretched and sparse at 1440 px. The categories page is plain."
+    },
+    "ui_responsive": {
+      "score": 4,
+      "evidence": "Mobile: top icon tab bar, a two-column labelled filter grid, and transaction rows reflowed via CSS grid areas into compact cards (date/type on the left, description/category in the middle, amount/actions on the right). Budgets and categories fit at 375 px. Minor truncation: 'Entertain...' in a budget card title and 'Freelance project p...' in a transaction row."
+    },
+    "ux_states": {
+      "score": 4,
+      "evidence": "EmptyState, ErrorState and Spinner/LoadingBlock components. Toasts sit outside an inert app shell. The client blocks From > To with a field error before requesting. Export fetches a blob with a loading state and an error toast. CONFLICT maps to the Name or Category field plus a toast. Exactly one dashboard empty state when all data is empty. The budget create form offers only unbudgeted expense categories."
+    },
+    "fe_architecture": {
+      "score": 4,
+      "evidence": "Typed API client (154 lines) with an ApiError. useAsyncData keys on fetcher identity, keeping previous data while reloading, with no lint suppression. Small single-purpose components (PageHeader, ErrorState, Spinner, fields.tsx). lib/ for money, dates and validation. The transactions list is a single <ul> of grid rows (no duplicated DOM). TransactionsPage.tsx is 324 lines."
+    },
+    "be_architecture": {
+      "score": 4,
+      "evidence": "routes/, validation/ built from composable Check functions (field(), trimmedString(), centsCheck), a repositories/ aggregate (Repositories index), middleware/errorHandler.ts, csv.ts, months.ts. Runs native TS with .ts imports and rewriteRelativeImportExtensions. Category check and patch merging live in route and validation code; there is no service layer. Foreign-key violations map to 409 as a safety net."
+    },
+    "validation_robustness": {
+      "score": 4,
+      "evidence": "hiddenPassRate 0.982. Strict JSON typing, digits-only query ints, repeated params rejected, js_lower plus instr for literal Unicode-aware search, and a stored name_key for Unicode-aware uniqueness. percentUsed is computed with integer arithmetic. Rough edge: assertCategory runs after field validation, so combined errors are not all reported together."
+    },
+    "test_quality": {
+      "score": 4,
+      "evidence": "137 passing tests (the fewest), 96.4% lines but lowest function coverage (85.7%) and test/prod ratio 0.447. Server tests are case-table driven (for example, 'validates every field of the create body' iterates about 15 invalid cases) and check that unknown fields are ignored. Client tests cover the API client, dialogs, the TransactionForm and every page. Meaningful assertions, but thinner breadth than its peers."
+    },
+    "docs_dx": {
+      "score": 4,
+      "evidence": "README is accurate (Express 5, Tailwind 3 match package.json) with scripts, env vars, seed behaviour, and a server and client architecture tree. DECISIONS.md is detailed, with a consistent client/DECISIONS.client.md. Native TS execution is explained. Nit: the README defers the API contract to spec/APP_SPEC.md, which lives outside the app folder, instead of summarising it."
+    }
+  },
+  "strengths": [
+    "Composable validator design and a native-TS toolchain without tsx",
+    "Good mobile reflow via CSS grid areas without duplicated markup",
+    "Careful UX details (client From > To guard, export feedback)"
+  ],
+  "weaknesses": [
+    "Smallest test suite and lowest function coverage",
+    "Category check not merged into multi-field validation",
+    "Desktop budgets layout is stretched and sparse"
+  ],
+  "calibration_notes": "Consistently 4 across the board. It sits just below the leaders on tests (fewest tests) and below 2174, 42C6 and 233D on docs (the API contract points outside the app). Validation is equal to A13A on hidden pass rate but structurally a little weaker; kept at 4 because the difference is not a full anchor step."
+}

@@ -1,0 +1,48 @@
+{
+  "app": "app-42C6",
+  "scores": {
+    "ui_visual": {
+      "score": 4,
+      "evidence": "dashboard-desktop.png: left-accent summary cards with coloured totals, donut plus legend, and budget bars toned green/amber/red, with an over-budget row tinted and labelled 'Over budget by $127.40'. Budgets cards are consistent with the dashboard. Nits: the transactions filter bar has no visible labels (placeholder and aria-label only) and an oddly stretched Sort select wraps onto its own row. In the full-page captures the sidebar background stops at viewport height. The categories page is otherwise clean."
+    },
+    "ui_responsive": {
+      "score": 4,
+      "evidence": "Mobile: fixed bottom tab bar (always visible), stacked cards, and transaction rows reflow to cards. Content fits at 375 px with bottom padding for the bar. The transaction mobile cards are a little busy (amount, date, category and type pill on three rows), and the filter stack has no labels. No overflow."
+    },
+    "ux_states": {
+      "score": 4,
+      "evidence": "components/states.tsx gives Empty, Error (with retry) and Loading states. Toasts handle success and error. ConfirmDialog is used for deletes. The modal makes the background inert (tested). Server details map to fields through ApiError.fieldErrors. Export fetches a blob with loading and error handling. The budget form hints at creating a category when none exist. Category-in-use shows the server message in a toast (tested). Comprehensive, but nothing stands out beyond the other strong apps."
+    },
+    "fe_architecture": {
+      "score": 4,
+      "evidence": "Single typed API client namespaced by resource (api.categories.list etc.), ApiError with a fieldErrors getter, and a shared buildQuery. useAsyncData and useDebounced hooks. Reusable Field, MonthPicker, ProgressBar and states components. useAsyncData relies on an eslint-disable of exhaustive-deps. TransactionsPage.tsx is 369 lines."
+    },
+    "be_architecture": {
+      "score": 4,
+      "evidence": "Express 5 with validation/ (pure parsers), repositories/ (classes, parameterised SQL) and routes/. There is no service layer: conflict checks, the in-use check and CSV formatting live in the route files (routes/transactions.ts defines csvField and formatAmount). Typed ErrorCode union and an AppError helper. The API sub-router owns JSON parsing and the 404. The error handler covers parse, too-large and encoding errors."
+    },
+    "validation_robustness": {
+      "score": 4,
+      "evidence": "hiddenPassRate 0.991 (one hidden failure). validateTransactionRecord validates the merged record and includes the category existence and type check in the same issues list. multi-error.test.ts proves that combined errors are reported. isValidDate handles leap years. Query ints are digits only. LIKE wildcards are escaped. The 500 body is generic."
+    },
+    "test_quality": {
+      "score": 4,
+      "evidence": "221 passing tests with 96% line coverage. A dedicated multi-error suite asserts exact field lists for combined failures. Page tests cover empty, error-with-retry, filter params sent to the API, pagination, CSV export, confirmation-before-delete, and the 'inert behind dialog' accessibility case. A seed test is included. Client page tests sit in one 392-line file."
+    },
+    "docs_dx": {
+      "score": 5,
+      "evidence": "README is accurate: React 18, Tailwind 3, Router 6 and Express 5 match package.json. It documents every script, env var, seed behaviour (--reset), the 503 notice when the client is unbuilt, and a server and client architecture tree. DECISIONS.md is detailed and specific (WAL, dotfiles, filter aria-labels, budget tone thresholds). .nvmrc is provided."
+    }
+  },
+  "strengths": [
+    "Thorough multi-field error reporting, with dedicated tests",
+    "Accurate, detailed README and DECISIONS",
+    "Bottom tab navigation keeps links reachable on mobile"
+  ],
+  "weaknesses": [
+    "Transactions filters have no visible labels and an awkward layout",
+    "Business rules sit in route handlers (no service layer)",
+    "Hook depends on an eslint-disable for exhaustive deps"
+  ],
+  "calibration_notes": "Placed level with 4838 and 233D on visual. Below 2174 on backend because there is no service layer. Validation is 4 (one hidden failure) against 2174's 5. Docs share the top score with 2174 and 233D."
+}

@@ -82,4 +82,36 @@ flows, 4 mobile-overflow, 4 mobile-navigation and 4 axe accessibility checks, on
 - Hidden tests were written against the spec without a reference implementation. Rule 5.2 handles defective tests.
 
 ## Deviations
-_(none yet)_
+Logged after all 6 runs finished, before any hidden-test result was seen.
+
+1. **Post-run turn excluded from cost and time (2026-11-29).** In every run session the operator
+   sent one message after `DONE` ("commit everything and name the branch run/RUN-xx"). The
+   pre-registered token script summed the whole session, which would have charged that commit
+   turn to the run. `evaluation/scripts/tokens.mjs` now cuts each session at the first human
+   message matching `^commit` and drops every record from that moment on (main and subagent
+   transcripts). Effect: −$0.23 to −$0.25 and −0.2 to −0.4 min per run, similar for both arms.
+2. **Active time added next to wall-clock time (2026-11-29).** `tokens.mjs` also reports
+   `activeMinutes` = wall-clock minus the time spent waiting on a human before each intervention
+   message. Wall-clock is still reported and used for H3; active time is shown alongside it.
+3. **One environmental intervention in poc-b-run-1.** Hung vitest workers saturated the machine
+   after the review loop had already ended with PASS; the operator approved stopping them and
+   rebooted. No product decision was made. Details in `runs/INTERVENTIONS.md`. The run is kept;
+   its wall-clock time is inflated by the stall and is flagged in the results.
+4. **Observation, not a change:** in all three B runs the reviewer returned PASS in round 1
+   (0 blocker, 0 major), so the loop stopped after one round under the pre-registered stop rule.
+   Each review did run the full procedure (static gate, both test suites, live API probes,
+   testid sweep, screenshots). Whether those PASS verdicts were right is answered by the hidden
+   tests.
+
+Logged after the hidden tests ran:
+
+5. **Hidden-test defect, sensitivity analysis added.** "pagination shows 20 per page" has a race
+   in its `search()` helper that fails apps which debounce search input (A3: 1 of 3 reruns
+   passed). No test failed on all 6 apps, so rule 5.2 excludes nothing and the primary scores
+   stand as measured. Results add a sensitivity analysis with that test counted as passed for
+   A3. Full reasoning in `report/TEST_AUDIT.md`.
+6. **Judge launched from the evaluation session.** The blind `judge` agent (Opus 5.5) was
+   spawned as a subagent of the evaluation session rather than from a separate new session.
+   A subagent starts with an empty context, and its prompt contained only the anonymised app
+   list, the rubric and the spec, so blinding is unchanged. The blind key was never read in
+   the evaluation session before the judge finished.

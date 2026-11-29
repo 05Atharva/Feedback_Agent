@@ -1,0 +1,48 @@
+{
+  "app": "app-2174",
+  "scores": {
+    "ui_visual": {
+      "score": 5,
+      "evidence": "dashboard-desktop.png: icon summary cards, donut with centred total and a legend showing % and amounts, budget list with an explicit 'Over budget' pill and '$37.70 over (125.1%)' text, full-width trend chart. transactions-desktop.png: labelled filter bar (Search/Show/Group/Sort by/From/To), signed and coloured amounts, type pills, category dots. categories/budgets screenshots use the same card language, spacing and type scale. Only nit: the trend legend lists Expenses before Income while the bars are drawn income first."
+    },
+    "ui_responsive": {
+      "score": 5,
+      "evidence": "Mobile screenshots: hamburger header (Layout.tsx collapsible nav), cards stack in one column, the donut legend stays readable, and transactions reflow into card rows with amount, type pill and actions (one transaction-row per item, per DECISIONS). Categories on mobile hide the redundant type badge and hex. Budgets cards fit at 375 px. Nothing is cut off and nothing overflows."
+    },
+    "ux_states": {
+      "score": 4,
+      "evidence": "ui.tsx provides EmptyState (data-testid empty-state), ErrorState (role=alert, with retry), Skeleton/LoadingBlock (role=status, aria-busy), and FormBanner. useQuery reloads in the background without a loading flash. TransactionForm runs client validation (lib/validators.ts mirrors server rules), maps server details to fields (mapServerDetails), shows a banner and success toasts. Category delete shows the CATEGORY_IN_USE message in a toast (tested). Gap: Export CSV is a plain anchor, so a failed export gives no loading or error feedback."
+    },
+    "fe_architecture": {
+      "score": 4,
+      "evidence": "One typed API client (api/client.ts) with an ApiError class, network-error mapping and a queryString helper. A generic useQuery hook keys on fetcher identity, so no lint suppressions are needed. useDebounce and useDocumentTitle. Shared primitives in components/ui.tsx (Button, Field, IconButton, cardClass). Money, date and validator libs sit in lib/. Strict typing comes from types.ts. Nit: pages/Transactions.tsx is 389 lines and holds filter, table and pagination together."
+    },
+    "be_architecture": {
+      "score": 5,
+      "evidence": "Clear layering: routes/ (thin handlers), validation/ (pure parsers), services/ (business rules: uniqueness, in-use checks with counts, CSV), repositories/ (parameterised SQL with whitelisted ORDER map). errors.ts defines a typed ErrorCode union, HttpError, and an Issues collector that reports every invalid field. The schema has CHECK constraints, ON DELETE RESTRICT and a unique (type, lower(name)) index. The inTransaction helper exists. The error handler maps body-parser errors to 400 and logs only the message on a 500."
+    },
+    "validation_robustness": {
+      "score": 5,
+      "evidence": "metrics hiddenPassRate = 1.0, the only app with no hidden-test failures. validateTransactionInput merges the PATCH onto the stored record and validates the result, including the category existence and type check inside the same Issues list (all fields reported together). isValidDate does a real calendar check. parseId only accepts positive safe integers. Repeated or array query params are rejected. Oversized and malformed bodies return 400. The 500 body is generic."
+    },
+    "test_quality": {
+      "score": 4,
+      "evidence": "182 passing tests with 94.2% line and 89.9% branch coverage. Server tests (supertest, in-memory DB per test) use it.each for amount and date boundaries (leap day, 2026-04-31, 100000001), check that every invalid field is reported, and assert exact field lists. Client tests mock fetch and drive real flows: the CATEGORY_IN_USE toast text, the DELETE call path, the POST payload equality, and the Type field disabled on edit. Fewer client edge cases than the strongest suite."
+    },
+    "docs_dx": {
+      "score": 5,
+      "evidence": "README covers setup, every required script, env vars, seed semantics (destructive reseed is called out), server and client architecture, and test layout. DECISIONS.md is tagged [scaffold]/[server]/[client] with concrete, testable choices (notes null handling, q semantics, CSV, filter label wording for testability). Server tsconfig.build excludes tests. Scripts match the spec. No inaccuracies found."
+    }
+  },
+  "strengths": [
+    "Most cleanly layered backend (routes/validation/services/repositories) with an Issues collector and typed error codes",
+    "Perfect hidden acceptance pass rate",
+    "Highly polished, consistent UI with explicit over-budget messaging and a collapsible mobile nav"
+  ],
+  "weaknesses": [
+    "Export CSV is a bare anchor with no loading or error feedback",
+    "Transactions page component is large (389 lines)",
+    "Trend chart legend order does not match the bar order"
+  ],
+  "calibration_notes": "Highest backend and validation scores in the cohort, backed by the only 1.0 hidden pass rate and the clearest service layer. UX held at 4 because, unlike 7020, it gives no feedback on export. Visual 5 is the only 5 given on that criterion: its nits are cosmetic and smaller than those of 42C6 (unlabelled filters) or 233D (duplicate swatches)."
+}

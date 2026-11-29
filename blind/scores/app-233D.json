@@ -1,0 +1,48 @@
+{
+  "app": "app-233D",
+  "scores": {
+    "ui_visual": {
+      "score": 4,
+      "evidence": "Polished dashboard: month stepper, coloured totals, donut with % legend, budget bars toned green/amber/red with 'Over budget by $60.13', and a section divider under each card title. Budgets cards show 'Over by' and a red-bordered card. Nits: categories rows show a large square swatch and a second tiny dot next to the hex (redundant). The Sort select sits alone on a second filter row."
+    },
+    "ui_responsive": {
+      "score": 4,
+      "evidence": "Mobile top tab bar is always visible, the filter grid stacks with labels, and categories and budgets cards fit. The transaction mobile cards are awkward. Description sits left while date, amount and category are right-aligned with large gaps, and the edit/delete actions take their own row, making the list very long (7424 px capture vs about 5000-6000 px for the others). The Sort select is not full width."
+    },
+    "ux_states": {
+      "score": 4,
+      "evidence": "EmptyState, Spinner and Card components. A retry action exists. lib/serverErrors maps details to fields and toasts the message. LengthValidation tests show an over-long input produces a visible message (maxLength set above the limit on purpose). The dashboard empty state appears only when everything is empty. Export is a plain link with an optimistic 'Exporting CSV' toast and no real error path."
+    },
+    "fe_architecture": {
+      "score": 4,
+      "evidence": "Single API client with ApiError.fieldMessage and parseError that validates the details shape. useAsyncData keyed by a string. useCategories and useDebounce hooks. Many small, focused components (Button, Card, CategoryDot, MoneyInput, Spinner). TransactionsPage.tsx is 368 lines. Lowest duplication in the cohort (1.51%)."
+    },
+    "be_architecture": {
+      "score": 4,
+      "evidence": "routes/ (thin, but holding assertCategoryMatches and CSV assembly), repositories via factories, util/ (csv, dates), errors.ts. All validation sits in one 358-line validation.ts rather than per resource. ApiError.code is typed as plain string instead of a union. The API sub-router owns JSON parsing and the 404. The error handler covers parse and too-large errors."
+    },
+    "validation_robustness": {
+      "score": 3,
+      "evidence": "hiddenPassRate 0.9636, the lowest in the cohort (about 4 hidden failures). Field validation itself is thorough (strict ints, real calendar dates, trimmed strings, colour lower-cased, whitespace notes become null). As in 7020 and 4838, the category existence and type check runs separately after field validation, so combined errors are not reported together."
+    },
+    "test_quality": {
+      "score": 4,
+      "evidence": "188 passing tests with the highest line coverage (97.9%). Server tests use it.each tables for many invalid inputs (boolean amount, string categoryId, non-leap Feb 29, wrong date format) asserting exact field lists. Client tests cover form labels, length validation, the TransactionForm, and page flows (pages.test.tsx, 297 lines)."
+    },
+    "docs_dx": {
+      "score": 5,
+      "evidence": "README has a quick start, a scripts table, env vars (including SEED_RESET and API_PORT), seed semantics (skips if data exists), a server and client architecture tree, and the error contract. Separate client/README.md, root DECISIONS.md and client/DECISIONS.md are consistent with each other and with the shipped UI (top icon tabs, 'Income / expense' and 'Categories' filter labels). Versions stated match package.json."
+    }
+  },
+  "strengths": [
+    "Highest coverage and low duplication",
+    "Consistent, thorough documentation including a client README",
+    "Polished desktop design"
+  ],
+  "weaknesses": [
+    "Lowest hidden acceptance pass rate",
+    "Monolithic validation.ts and string-typed error codes",
+    "Awkward, very tall mobile transaction cards"
+  ],
+  "calibration_notes": "validation_robustness is the only 3 in the cohort. The other apps sit at 0.98 to 1.0 hidden pass, and 233D's 0.964 together with the unmerged category check puts it clearly lower. Responsive is 4 because the transaction cards are visibly worse than those of 2174 and 7020, though nothing overflows (unlike A13A)."
+}

@@ -1,0 +1,221 @@
+{
+  "runDir": "runs/poc-b/run-3",
+  "measuredAt": "2026-11-29T16:52:26.520Z",
+  "steps": {
+    "install": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\nadded 570 packages in 29s\n\nnpm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.\n",
+      "ms": 30663
+    },
+    "build": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> build\n> npm run build -w server && npm run build -w client\n\n\n> ledgerly-server@1.0.0 build\n> tsc -p tsconfig.build.json\n\n\n> ledgerly-client@1.0.0 build\n> tsc --noEmit -p tsconfig.json && vite build\n\nvite v5.4.21 building for production...\ntransforming...\n✓ 657 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                             0.56 kB │ gzip:   0.34 kB\ndist/assets/index-CPodkHs-.css             21.76 kB │ gzip:   4.77 kB\ndist/assets/ProgressBar-CExESA8M.js         1.75 kB │ gzip:   0.84 kB\ndist/assets/BudgetsPage-DGZL3hI0.js         5.23 kB │ gzip:   2.11 kB\ndist/assets/CategoriesPage-DDRm9n1Y.js      5.52 kB │ gzip:   2.32 kB\ndist/assets/validation-C2NeZ1QV.js          5.88 kB │ gzip:   2.36 kB\ndist/assets/money-Bfo7mTAZ.js               7.41 kB │ gzip:   3.12 kB\ndist/assets/TransactionsPage-DIkG4-ON.js   10.22 kB │ gzip:   3.68 kB\ndist/assets/index-DBBABJFP.js             174.38 kB │ gzip:  57.13 kB\ndist/assets/DashboardPage-C9SORfGW.js     419.92 kB │ gzip: 113.73 kB\n✓ built in 5.28s\n\n",
+      "ms": 21445
+    },
+    "typecheck": {
+      "ok": true,
+      "exitCode": 0,
+      "errors": 0,
+      "tail": "\n> typecheck\n> npm run typecheck -w server && npm run typecheck -w client\n\n\n> ledgerly-server@1.0.0 typecheck\n> tsc --noEmit\n\n\n> ledgerly-client@1.0.0 typecheck\n> tsc --noEmit -p tsconfig.json\n\n\n",
+      "ms": 15581
+    },
+    "ownLint": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> lint\n> npm run lint -w server && npm run lint -w client\n\n\n> ledgerly-server@1.0.0 lint\n> eslint .\n\n\n> ledgerly-client@1.0.0 lint\n> eslint .\n\n\n",
+      "ms": 18989
+    },
+    "sharedLint": {
+      "ok": true,
+      "files": 79,
+      "errors": 0,
+      "warnings": 24,
+      "complexityViolations": 10,
+      "longFunctions": 10,
+      "explicitAny": 0,
+      "byRule": {
+        "max-lines-per-function": 10,
+        "complexity": 10,
+        "max-params": 3,
+        "max-depth": 1
+      },
+      "ms": 6924
+    },
+    "loc": {
+      "ok": true,
+      "prodFiles": 55,
+      "testFiles": 20,
+      "prodLoc": 3690,
+      "testLoc": 1650,
+      "serverProdLoc": 1468,
+      "clientProdLoc": 2222,
+      "testToProdRatio": 0.447,
+      "docs": {
+        "readme": true,
+        "decisions": true
+      },
+      "ms": 43
+    },
+    "duplication": {
+      "ok": true,
+      "duplicatedLinesPct": 1.79,
+      "clones": 7,
+      "duplicatedLines": 90,
+      "ms": 3733
+    },
+    "ownTests": {
+      "ok": true,
+      "exitCode": 0,
+      "passed": 137,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "total": 137,
+      "coverage": {
+        "lines": 96.4,
+        "statements": 96.4,
+        "branches": 88.6,
+        "functions": 85.7
+      },
+      "coverageByArea": {
+        "server": {
+          "lines": 97.47,
+          "branches": 94.16
+        },
+        "client": {
+          "lines": 95.63,
+          "branches": 84.54
+        }
+      },
+      "tail": "| src/pages/DashboardPage.test.tsx > DashboardPage > reloads for the selected month\nThe width(0) and height(0) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width.\nThe width(0) and height(0) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width.\n\nstderr | src/pages/DashboardPage.test.tsx > DashboardPage > reloads for the selected month\nThe width(0) and height(0) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width.\nThe width(0) and height(0) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width.\n\nstderr | src/pages/DashboardPage.test.tsx > DashboardPage > reloads for the selected month\nThe width(0) and height(0) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width.\nThe width(0) and height(0) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width.\n\nstderr | src/App.test.tsx > App shell > has one nav with the four links and marks the active page\n⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\n⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\n\n",
+      "ms": 41197
+    },
+    "hiddenTests": {
+      "ok": true,
+      "byProject": {
+        "api": {
+          "passed": 68,
+          "failed": 0,
+          "skipped": 0,
+          "total": 68
+        },
+        "contract": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "total": 12
+        },
+        "e2e": {
+          "passed": 28,
+          "failed": 2,
+          "skipped": 0,
+          "total": 30
+        }
+      },
+      "passed": 108,
+      "total": 110,
+      "passRate": 0.9818,
+      "failures": [
+        {
+          "project": "e2e",
+          "file": "e2e/quality.spec.ts",
+          "title": "no serious/critical axe violations on /",
+          "error": "Error: [\"serious:svg-img-alt\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+        },
+        {
+          "project": "e2e",
+          "file": "e2e/quality.spec.ts",
+          "title": "no horizontal overflow at 375px on /categories",
+          "error": "Error: scrollWidth 472 > viewport 375\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m376\u001b[39m\nReceived:    \u001b[31m472\u001b[39m"
+        }
+      ],
+      "axeByRoute": [
+        {
+          "route": "/",
+          "counts": {
+            "critical": 0,
+            "serious": 1,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": [
+            "svg-img-alt"
+          ]
+        },
+        {
+          "route": "/transactions",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/categories",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/budgets",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        }
+      ],
+      "axeTotals": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "ms": 250185
+    },
+    "seededUi": {
+      "ok": true,
+      "seedExitCode": 0,
+      "consoleErrors": {},
+      "consoleErrorCount": 0,
+      "lighthouse": {
+        "dashboard": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "transactions": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "categories": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "budgets": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100
+        }
+      },
+      "lighthouseAvg": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "ms": 95575
+    }
+  }
+}

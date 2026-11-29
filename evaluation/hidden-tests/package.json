@@ -1,0 +1,16 @@
+{
+  "name": "ledgerly-hidden-acceptance-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hidden acceptance tests for the Ledgerly spec v1.0. Sealed until all runs finish.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.20.7",
+    "typescript": "5.6.3"
+  }
+}

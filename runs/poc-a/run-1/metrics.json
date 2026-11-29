@@ -1,0 +1,207 @@
+{
+  "runDir": "runs/poc-a/run-1",
+  "measuredAt": "2026-11-29T16:10:04.093Z",
+  "steps": {
+    "install": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\nadded 472 packages in 45s\n\nnpm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.\n",
+      "ms": 47218
+    },
+    "build": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> build\n> npm run build -w server && npm run build -w client\n\n\n> @ledgerly/server@0.1.0 build\n> tsc -p tsconfig.build.json\n\n\n> @ledgerly/client@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.0 building client environment for production...\ntransforming...\n✓ 644 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                         0.40 kB │ gzip:   0.27 kB\ndist/assets/index-NKKPjyTg.css         28.31 kB │ gzip:   6.41 kB\ndist/assets/NotFound-zSFpBl3z.js        0.64 kB │ gzip:   0.38 kB\ndist/assets/MonthSelect-fcQoIold.js     1.26 kB │ gzip:   0.69 kB\ndist/assets/Modal-Bq-LpMSP.js           3.64 kB │ gzip:   1.56 kB\ndist/assets/money-ZE6YaTgT.js           4.27 kB │ gzip:   1.84 kB\ndist/assets/hooks-8NRaGU0v.js           5.49 kB │ gzip:   2.00 kB\ndist/assets/Budgets-DTKEyR5t.js         6.27 kB │ gzip:   2.42 kB\ndist/assets/Categories-BPl20NW-.js      6.32 kB │ gzip:   2.49 kB\ndist/assets/Transactions-KbZ7oUDm.js   12.47 kB │ gzip:   3.98 kB\ndist/assets/index-h_6UAzPw.js         268.48 kB │ gzip:  85.68 kB\ndist/assets/Dashboard-H34HHeTE.js     459.07 kB │ gzip: 128.95 kB\n\n✓ built in 635ms\n\n",
+      "ms": 18740
+    },
+    "typecheck": {
+      "ok": true,
+      "exitCode": 0,
+      "errors": 0,
+      "tail": "\n> typecheck\n> npm run typecheck -w server && npm run typecheck -w client\n\n\n> @ledgerly/server@0.1.0 typecheck\n> tsc --noEmit\n\n\n> @ledgerly/client@0.1.0 typecheck\n> tsc --noEmit\n\n\n",
+      "ms": 16594
+    },
+    "ownLint": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> lint\n> npm run lint -w server && npm run lint -w client\n\n\n> @ledgerly/server@0.1.0 lint\n> eslint .\n\n\n> @ledgerly/client@0.1.0 lint\n> eslint .\n\n\n",
+      "ms": 23155
+    },
+    "sharedLint": {
+      "ok": true,
+      "files": 70,
+      "errors": 1,
+      "warnings": 34,
+      "complexityViolations": 14,
+      "longFunctions": 17,
+      "explicitAny": 0,
+      "byRule": {
+        "max-lines-per-function": 17,
+        "complexity": 14,
+        "parse": 1,
+        "@typescript-eslint/no-unused-vars": 1,
+        "max-params": 2
+      },
+      "ms": 12780
+    },
+    "loc": {
+      "ok": true,
+      "prodFiles": 52,
+      "testFiles": 16,
+      "prodLoc": 3885,
+      "testLoc": 1743,
+      "serverProdLoc": 1214,
+      "clientProdLoc": 2671,
+      "testToProdRatio": 0.449,
+      "docs": {
+        "readme": true,
+        "decisions": true
+      },
+      "ms": 41
+    },
+    "duplication": {
+      "ok": true,
+      "duplicatedLinesPct": 2.31,
+      "clones": 10,
+      "duplicatedLines": 134,
+      "ms": 5573
+    },
+    "ownTests": {
+      "ok": true,
+      "exitCode": 0,
+      "passed": 182,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "total": 182,
+      "coverage": {
+        "lines": 94.2,
+        "statements": 93.4,
+        "branches": 89.9,
+        "functions": 92.7
+      },
+      "coverageByArea": {
+        "server": {
+          "lines": 99.59,
+          "branches": 97.46
+        },
+        "client": {
+          "lines": 89.59,
+          "branches": 85.14
+        }
+      },
+      "tail": "8 |    43.75 |   85.71 |      70 | 49-59,76          \n  MonthSelect.tsx  |     100 |       50 |     100 |     100 | 19                \n  Toast.tsx        |      75 |    92.85 |   61.53 |   88.23 | 30,75             \n  ...ctionForm.tsx |      98 |    95.45 |   95.65 |   97.72 | 182               \n  icons.tsx        |   97.22 |      100 |   94.73 |   97.22 | 116               \n  ui.tsx           |     100 |    97.91 |     100 |     100 | 117               \n src/hooks         |     100 |    88.88 |     100 |     100 |                   \n  hooks.ts         |     100 |    88.88 |     100 |     100 | 32                \n src/lib           |   91.66 |    85.52 |   93.75 |    96.1 |                   \n  money.ts         |   93.75 |    86.66 |      75 |   93.33 | 18,57             \n  validators.ts    |   86.04 |    78.12 |     100 |   96.66 | 80                \n src/pages         |   87.62 |    88.42 |   86.04 |   88.57 |                   \n  Budgets.tsx      |   82.35 |    97.14 |      75 |   84.84 | 49-50,145-151,164 \n  Categories.tsx   |   90.69 |     87.5 |      85 |    92.3 | 154-158,171       \n  Dashboard.tsx    |   89.65 |    84.61 |      80 |   88.46 | 249-254           \n  Transactions.tsx |    87.2 |    87.32 |    92.1 |      88 | ...53-155,364-367 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 88.42% ( 596/674 )\nBranches     : 85.14% ( 424/498 )\nFunctions    : 89.14% ( 230/258 )\nLines        : 89.59% ( 525/586 )\n================================================================================\n\n(node:207248) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:200480) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:204996) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:203772) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:201916) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "ms": 41204
+    },
+    "hiddenTests": {
+      "ok": true,
+      "byProject": {
+        "api": {
+          "passed": 68,
+          "failed": 0,
+          "skipped": 0,
+          "total": 68
+        },
+        "contract": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "total": 12
+        },
+        "e2e": {
+          "passed": 30,
+          "failed": 0,
+          "skipped": 0,
+          "total": 30
+        }
+      },
+      "passed": 110,
+      "total": 110,
+      "passRate": 1,
+      "failures": [],
+      "axeByRoute": [
+        {
+          "route": "/",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/transactions",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/categories",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/budgets",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        }
+      ],
+      "axeTotals": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "ms": 237012
+    },
+    "seededUi": {
+      "ok": true,
+      "seedExitCode": 0,
+      "consoleErrors": {},
+      "consoleErrorCount": 0,
+      "lighthouse": {
+        "dashboard": {
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "transactions": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "categories": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "budgets": {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100
+        }
+      },
+      "lighthouseAvg": {
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "ms": 108714
+    }
+  }
+}

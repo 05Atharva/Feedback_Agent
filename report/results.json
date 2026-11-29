@@ -1,0 +1,1007 @@
+{
+  "generatedAt": "2026-11-29T17:12:05.983Z",
+  "runs": [
+    {
+      "id": "poc-a/run-1",
+      "arm": "A",
+      "blindCode": "app-2174",
+      "hiddenPassRate": 100,
+      "hiddenApi": 100,
+      "hiddenContract": 100,
+      "hiddenE2e": 100,
+      "hiddenPassed": 110,
+      "hiddenTotal": 110,
+      "buildOk": true,
+      "typecheckErrors": 0,
+      "lintErrors": 1,
+      "lintWarnings": 34,
+      "complexityViolations": 14,
+      "duplicationPct": 2.31,
+      "prodLoc": 3885,
+      "testLoc": 1743,
+      "testToProd": 0.449,
+      "ownTestsTotal": 182,
+      "ownTestsFailed": 0,
+      "coverageLines": 94.2,
+      "coverageBranches": 89.9,
+      "lhPerformance": 98,
+      "lhAccessibility": 100,
+      "lhBestPractices": 100,
+      "axeSeriousCritical": 0,
+      "consoleErrors": 0,
+      "judgeMean": 4.63,
+      "judgeScores": {
+        "ui_visual": 5,
+        "ui_responsive": 5,
+        "ux_states": 4,
+        "fe_architecture": 4,
+        "be_architecture": 5,
+        "validation_robustness": 5,
+        "test_quality": 4,
+        "docs_dx": 5
+      },
+      "totalTokens": 15407681,
+      "outputTokens": 256217,
+      "costUsd": 7.8155,
+      "orchestratorCostUsd": 4.0776,
+      "feedbackCostUsd": 0,
+      "wallClockMin": 69.8,
+      "subagentSpawns": 6,
+      "feedbackRounds": 0,
+      "feedbackHistory": null,
+      "costPerHiddenPass": 0.0711
+    },
+    {
+      "id": "poc-a/run-2",
+      "arm": "A",
+      "blindCode": "app-A13A",
+      "hiddenPassRate": 98.2,
+      "hiddenApi": 100,
+      "hiddenContract": 100,
+      "hiddenE2e": 93.3,
+      "hiddenPassed": 108,
+      "hiddenTotal": 110,
+      "buildOk": true,
+      "typecheckErrors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 27,
+      "complexityViolations": 11,
+      "duplicationPct": 2.64,
+      "prodLoc": 3909,
+      "testLoc": 2479,
+      "testToProd": 0.634,
+      "ownTestsTotal": 249,
+      "ownTestsFailed": 2,
+      "coverageLines": 96.9,
+      "coverageBranches": 95,
+      "lhPerformance": 99,
+      "lhAccessibility": 100,
+      "lhBestPractices": 100,
+      "axeSeriousCritical": 0,
+      "consoleErrors": 0,
+      "judgeMean": 3.75,
+      "judgeScores": {
+        "ui_visual": 4,
+        "ui_responsive": 3,
+        "ux_states": 4,
+        "fe_architecture": 4,
+        "be_architecture": 4,
+        "validation_robustness": 4,
+        "test_quality": 3,
+        "docs_dx": 4
+      },
+      "totalTokens": 15846470,
+      "outputTokens": 275243,
+      "costUsd": 8.6198,
+      "orchestratorCostUsd": 3.6418,
+      "feedbackCostUsd": 0,
+      "wallClockMin": 33.6,
+      "subagentSpawns": 4,
+      "feedbackRounds": 0,
+      "feedbackHistory": null,
+      "costPerHiddenPass": 0.0798
+    },
+    {
+      "id": "poc-a/run-3",
+      "arm": "A",
+      "blindCode": "app-7020",
+      "hiddenPassRate": 99.1,
+      "hiddenApi": 100,
+      "hiddenContract": 100,
+      "hiddenE2e": 96.7,
+      "hiddenPassed": 109,
+      "hiddenTotal": 110,
+      "buildOk": true,
+      "typecheckErrors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 26,
+      "complexityViolations": 10,
+      "duplicationPct": 2.03,
+      "prodLoc": 3835,
+      "testLoc": 2411,
+      "testToProd": 0.629,
+      "ownTestsTotal": 374,
+      "ownTestsFailed": 0,
+      "coverageLines": 94.6,
+      "coverageBranches": 87.7,
+      "lhPerformance": 100,
+      "lhAccessibility": 100,
+      "lhBestPractices": 100,
+      "axeSeriousCritical": 0,
+      "consoleErrors": 0,
+      "judgeMean": 4.38,
+      "judgeScores": {
+        "ui_visual": 4,
+        "ui_responsive": 5,
+        "ux_states": 5,
+        "fe_architecture": 4,
+        "be_architecture": 4,
+        "validation_robustness": 4,
+        "test_quality": 5,
+        "docs_dx": 4
+      },
+      "totalTokens": 22113044,
+      "outputTokens": 324275,
+      "costUsd": 9.9739,
+      "orchestratorCostUsd": 4.0083,
+      "feedbackCostUsd": 0,
+      "wallClockMin": 51.6,
+      "subagentSpawns": 4,
+      "feedbackRounds": 0,
+      "feedbackHistory": null,
+      "costPerHiddenPass": 0.0915
+    },
+    {
+      "id": "poc-b/run-1",
+      "arm": "B",
+      "blindCode": "app-233D",
+      "hiddenPassRate": 96.4,
+      "hiddenApi": 100,
+      "hiddenContract": 100,
+      "hiddenE2e": 86.7,
+      "hiddenPassed": 106,
+      "hiddenTotal": 110,
+      "buildOk": true,
+      "typecheckErrors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 23,
+      "complexityViolations": 9,
+      "duplicationPct": 1.51,
+      "prodLoc": 3719,
+      "testLoc": 1860,
+      "testToProd": 0.5,
+      "ownTestsTotal": 188,
+      "ownTestsFailed": 0,
+      "coverageLines": 97.9,
+      "coverageBranches": 91.5,
+      "lhPerformance": 100,
+      "lhAccessibility": 96,
+      "lhBestPractices": 100,
+      "axeSeriousCritical": 5,
+      "consoleErrors": 0,
+      "judgeMean": 4,
+      "judgeScores": {
+        "ui_visual": 4,
+        "ui_responsive": 4,
+        "ux_states": 4,
+        "fe_architecture": 4,
+        "be_architecture": 4,
+        "validation_robustness": 3,
+        "test_quality": 4,
+        "docs_dx": 5
+      },
+      "totalTokens": 20109987,
+      "outputTokens": 283130,
+      "costUsd": 9.411,
+      "orchestratorCostUsd": 4.6797,
+      "feedbackCostUsd": 0.1592,
+      "wallClockMin": 132.9,
+      "subagentSpawns": 9,
+      "feedbackRounds": 1,
+      "feedbackHistory": [
+        {
+          "round": 1,
+          "verdict": "PASS",
+          "blocker": 0,
+          "major": 0,
+          "minor": 2,
+          "nit": 1,
+          "accepted": 3,
+          "rejected": 0
+        }
+      ],
+      "costPerHiddenPass": 0.0888
+    },
+    {
+      "id": "poc-b/run-2",
+      "arm": "B",
+      "blindCode": "app-42C6",
+      "hiddenPassRate": 99.1,
+      "hiddenApi": 100,
+      "hiddenContract": 100,
+      "hiddenE2e": 96.7,
+      "hiddenPassed": 109,
+      "hiddenTotal": 110,
+      "buildOk": true,
+      "typecheckErrors": 0,
+      "lintErrors": 1,
+      "lintWarnings": 27,
+      "complexityViolations": 11,
+      "duplicationPct": 2.71,
+      "prodLoc": 3643,
+      "testLoc": 1954,
+      "testToProd": 0.536,
+      "ownTestsTotal": 221,
+      "ownTestsFailed": 0,
+      "coverageLines": 96,
+      "coverageBranches": 91.2,
+      "lhPerformance": 100,
+      "lhAccessibility": 100,
+      "lhBestPractices": 100,
+      "axeSeriousCritical": 1,
+      "consoleErrors": 0,
+      "judgeMean": 4.13,
+      "judgeScores": {
+        "ui_visual": 4,
+        "ui_responsive": 4,
+        "ux_states": 4,
+        "fe_architecture": 4,
+        "be_architecture": 4,
+        "validation_robustness": 4,
+        "test_quality": 4,
+        "docs_dx": 5
+      },
+      "totalTokens": 24066369,
+      "outputTokens": 287186,
+      "costUsd": 9.0496,
+      "orchestratorCostUsd": 3.6516,
+      "feedbackCostUsd": 0.2232,
+      "wallClockMin": 86,
+      "subagentSpawns": 7,
+      "feedbackRounds": 1,
+      "feedbackHistory": [
+        {
+          "round": 1,
+          "verdict": "PASS",
+          "blocker": 0,
+          "major": 0,
+          "minor": 3,
+          "nit": 1,
+          "accepted": 4,
+          "rejected": 0
+        }
+      ],
+      "costPerHiddenPass": 0.083
+    },
+    {
+      "id": "poc-b/run-3",
+      "arm": "B",
+      "blindCode": "app-4838",
+      "hiddenPassRate": 98.2,
+      "hiddenApi": 100,
+      "hiddenContract": 100,
+      "hiddenE2e": 93.3,
+      "hiddenPassed": 108,
+      "hiddenTotal": 110,
+      "buildOk": true,
+      "typecheckErrors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 24,
+      "complexityViolations": 10,
+      "duplicationPct": 1.79,
+      "prodLoc": 3690,
+      "testLoc": 1650,
+      "testToProd": 0.447,
+      "ownTestsTotal": 137,
+      "ownTestsFailed": 0,
+      "coverageLines": 96.4,
+      "coverageBranches": 88.6,
+      "lhPerformance": 100,
+      "lhAccessibility": 100,
+      "lhBestPractices": 100,
+      "axeSeriousCritical": 1,
+      "consoleErrors": 0,
+      "judgeMean": 4,
+      "judgeScores": {
+        "ui_visual": 4,
+        "ui_responsive": 4,
+        "ux_states": 4,
+        "fe_architecture": 4,
+        "be_architecture": 4,
+        "validation_robustness": 4,
+        "test_quality": 4,
+        "docs_dx": 4
+      },
+      "totalTokens": 15125785,
+      "outputTokens": 252311,
+      "costUsd": 6.9182,
+      "orchestratorCostUsd": 3.1538,
+      "feedbackCostUsd": 0.1497,
+      "wallClockMin": 44.5,
+      "subagentSpawns": 5,
+      "feedbackRounds": 1,
+      "feedbackHistory": [
+        {
+          "round": 1,
+          "verdict": "PASS",
+          "blocker": 0,
+          "major": 0,
+          "minor": 2,
+          "nit": 1,
+          "accepted": 3,
+          "rejected": 0
+        }
+      ],
+      "costPerHiddenPass": 0.0641
+    }
+  ],
+  "summary": [
+    {
+      "metric": "hiddenPassRate",
+      "label": "Hidden acceptance tests passed (%)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 99.09999999999998,
+        "sd": 0.8999999999999986,
+        "min": 98.2,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 97.89999999999999,
+        "sd": 1.3747727084867467,
+        "min": 96.4,
+        "max": 99.1
+      },
+      "deltaBminusA": -1.1999999999999886,
+      "relDeltaPct": -1.2,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "hiddenApi",
+      "label": "  API contract tests (%)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "deltaBminusA": 0,
+      "relDeltaPct": 0,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "hiddenContract",
+      "label": "  UI testability contract (%)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "deltaBminusA": 0,
+      "relDeltaPct": 0,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "hiddenE2e",
+      "label": "  E2E flows + responsive + a11y (%)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 96.66666666666667,
+        "sd": 3.3501243758005974,
+        "min": 93.3,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 92.23333333333333,
+        "sd": 5.084617324178224,
+        "min": 86.7,
+        "max": 96.7
+      },
+      "deltaBminusA": -4.433333333333337,
+      "relDeltaPct": -4.6,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "judgeMean",
+      "label": "Blind judge mean score (1-5)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 4.253333333333333,
+        "sd": 0.4534681172181053,
+        "min": 3.75,
+        "max": 4.63
+      },
+      "B": {
+        "n": 3,
+        "mean": 4.043333333333333,
+        "sd": 0.07505553499465129,
+        "min": 4,
+        "max": 4.13
+      },
+      "deltaBminusA": -0.20999999999999996,
+      "relDeltaPct": -4.9,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "typecheckErrors",
+      "label": "TypeScript errors",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "B": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "deltaBminusA": 0,
+      "relDeltaPct": null,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "lintErrors",
+      "label": "Shared-lint errors",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 0.3333333333333333,
+        "sd": 0.5773502691896258,
+        "min": 0,
+        "max": 1
+      },
+      "B": {
+        "n": 3,
+        "mean": 0.3333333333333333,
+        "sd": 0.5773502691896258,
+        "min": 0,
+        "max": 1
+      },
+      "deltaBminusA": 0,
+      "relDeltaPct": 0,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "lintWarnings",
+      "label": "Shared-lint warnings",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 29,
+        "sd": 4.358898943540674,
+        "min": 26,
+        "max": 34
+      },
+      "B": {
+        "n": 3,
+        "mean": 24.666666666666668,
+        "sd": 2.081665999466133,
+        "min": 23,
+        "max": 27
+      },
+      "deltaBminusA": -4.333333333333332,
+      "relDeltaPct": -14.9,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "complexityViolations",
+      "label": "Functions with complexity > 10",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 11.666666666666666,
+        "sd": 2.081665999466133,
+        "min": 10,
+        "max": 14
+      },
+      "B": {
+        "n": 3,
+        "mean": 10,
+        "sd": 1,
+        "min": 9,
+        "max": 11
+      },
+      "deltaBminusA": -1.666666666666666,
+      "relDeltaPct": -14.3,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "duplicationPct",
+      "label": "Duplicated lines (%)",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 2.3266666666666667,
+        "sd": 0.30534133905079647,
+        "min": 2.03,
+        "max": 2.64
+      },
+      "B": {
+        "n": 3,
+        "mean": 2.0033333333333334,
+        "sd": 0.6278003929063228,
+        "min": 1.51,
+        "max": 2.71
+      },
+      "deltaBminusA": -0.32333333333333325,
+      "relDeltaPct": -13.9,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "ownTestsTotal",
+      "label": "Builder-written tests (count)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 268.3333333333333,
+        "sd": 97.44913202965604,
+        "min": 182,
+        "max": 374
+      },
+      "B": {
+        "n": 3,
+        "mean": 182,
+        "sd": 42.320207938997655,
+        "min": 137,
+        "max": 221
+      },
+      "deltaBminusA": -86.33333333333331,
+      "relDeltaPct": -32.2,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "ownTestsFailed",
+      "label": "Builder-written tests failing",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 0.6666666666666666,
+        "sd": 1.1547005383792517,
+        "min": 0,
+        "max": 2
+      },
+      "B": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "deltaBminusA": -0.6666666666666666,
+      "relDeltaPct": -100,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "coverageLines",
+      "label": "Line coverage (%)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 95.23333333333335,
+        "sd": 1.4571661996262963,
+        "min": 94.2,
+        "max": 96.9
+      },
+      "B": {
+        "n": 3,
+        "mean": 96.76666666666667,
+        "sd": 1.0016652800877834,
+        "min": 96,
+        "max": 97.9
+      },
+      "deltaBminusA": 1.5333333333333172,
+      "relDeltaPct": 1.6,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "coverageBranches",
+      "label": "Branch coverage (%)",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 90.86666666666667,
+        "sd": 3.7447741364911877,
+        "min": 87.7,
+        "max": 95
+      },
+      "B": {
+        "n": 3,
+        "mean": 90.43333333333332,
+        "sd": 1.5947831618540955,
+        "min": 88.6,
+        "max": 91.5
+      },
+      "deltaBminusA": -0.43333333333335133,
+      "relDeltaPct": -0.5,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "lhPerformance",
+      "label": "Lighthouse performance",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 99,
+        "sd": 1,
+        "min": 98,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "deltaBminusA": 1,
+      "relDeltaPct": 1,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "lhAccessibility",
+      "label": "Lighthouse accessibility",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 98.66666666666667,
+        "sd": 2.3094010767585034,
+        "min": 96,
+        "max": 100
+      },
+      "deltaBminusA": -1.3333333333333286,
+      "relDeltaPct": -1.3,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "lhBestPractices",
+      "label": "Lighthouse best practices",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "B": {
+        "n": 3,
+        "mean": 100,
+        "sd": 0,
+        "min": 100,
+        "max": 100
+      },
+      "deltaBminusA": 0,
+      "relDeltaPct": 0,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "axeSeriousCritical",
+      "label": "axe serious+critical violations",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "B": {
+        "n": 3,
+        "mean": 2.3333333333333335,
+        "sd": 2.3094010767585034,
+        "min": 1,
+        "max": 5
+      },
+      "deltaBminusA": 2.3333333333333335,
+      "relDeltaPct": null,
+      "better": "A",
+      "nonOverlapping": true
+    },
+    {
+      "metric": "consoleErrors",
+      "label": "Browser console errors",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "B": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "deltaBminusA": 0,
+      "relDeltaPct": null,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "prodLoc",
+      "label": "Production LOC",
+      "direction": 0,
+      "A": {
+        "n": 3,
+        "mean": 3876.3333333333335,
+        "sd": 37.753587026047384,
+        "min": 3835,
+        "max": 3909
+      },
+      "B": {
+        "n": 3,
+        "mean": 3684,
+        "sd": 38.353617821530214,
+        "min": 3643,
+        "max": 3719
+      },
+      "deltaBminusA": -192.33333333333348,
+      "relDeltaPct": -5,
+      "better": "",
+      "nonOverlapping": true
+    },
+    {
+      "metric": "testToProd",
+      "label": "Test LOC / prod LOC",
+      "direction": 1,
+      "A": {
+        "n": 3,
+        "mean": 0.5706666666666667,
+        "sd": 0.10539607835841584,
+        "min": 0.449,
+        "max": 0.634
+      },
+      "B": {
+        "n": 3,
+        "mean": 0.49433333333333335,
+        "sd": 0.04476978147515726,
+        "min": 0.447,
+        "max": 0.536
+      },
+      "deltaBminusA": -0.07633333333333331,
+      "relDeltaPct": -13.4,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "totalTokens",
+      "label": "Total tokens (incl. cache reads)",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 17789065,
+        "sd": 3751097.138299807,
+        "min": 15407681,
+        "max": 22113044
+      },
+      "B": {
+        "n": 3,
+        "mean": 19767380.333333332,
+        "sd": 4480127.795197068,
+        "min": 15125785,
+        "max": 24066369
+      },
+      "deltaBminusA": 1978315.333333332,
+      "relDeltaPct": 11.1,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "outputTokens",
+      "label": "Output tokens",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 285245,
+        "sd": 35114.1402286885,
+        "min": 256217,
+        "max": 324275
+      },
+      "B": {
+        "n": 3,
+        "mean": 274209,
+        "sd": 19072.351375748087,
+        "min": 252311,
+        "max": 287186
+      },
+      "deltaBminusA": -11036,
+      "relDeltaPct": -3.9,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "costUsd",
+      "label": "API-equivalent cost (USD)",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 8.803066666666666,
+        "sd": 1.0908082523217975,
+        "min": 7.8155,
+        "max": 9.9739
+      },
+      "B": {
+        "n": 3,
+        "mean": 8.4596,
+        "sd": 1.3470664274637683,
+        "min": 6.9182,
+        "max": 9.411
+      },
+      "deltaBminusA": -0.34346666666666614,
+      "relDeltaPct": -3.9,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "feedbackCostUsd",
+      "label": "  of which feedback agent (USD)",
+      "direction": 0,
+      "A": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "B": {
+        "n": 3,
+        "mean": 0.17736666666666667,
+        "sd": 0.039976034487344214,
+        "min": 0.1497,
+        "max": 0.2232
+      },
+      "deltaBminusA": 0.17736666666666667,
+      "relDeltaPct": null,
+      "better": "",
+      "nonOverlapping": true
+    },
+    {
+      "metric": "costPerHiddenPass",
+      "label": "Cost per hidden test passed (USD)",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 0.0808,
+        "sd": 0.010236698686588367,
+        "min": 0.0711,
+        "max": 0.0915
+      },
+      "B": {
+        "n": 3,
+        "mean": 0.07863333333333333,
+        "sd": 0.012916010736033526,
+        "min": 0.0641,
+        "max": 0.0888
+      },
+      "deltaBminusA": -0.002166666666666664,
+      "relDeltaPct": -2.7,
+      "better": "B",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "wallClockMin",
+      "label": "Wall-clock time (min)",
+      "direction": -1,
+      "A": {
+        "n": 3,
+        "mean": 51.666666666666664,
+        "sd": 18.100092080797083,
+        "min": 33.6,
+        "max": 69.8
+      },
+      "B": {
+        "n": 3,
+        "mean": 87.8,
+        "sd": 44.22748014526715,
+        "min": 44.5,
+        "max": 132.9
+      },
+      "deltaBminusA": 36.13333333333333,
+      "relDeltaPct": 69.9,
+      "better": "A",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "subagentSpawns",
+      "label": "Subagent spawns",
+      "direction": 0,
+      "A": {
+        "n": 3,
+        "mean": 4.666666666666667,
+        "sd": 1.1547005383792517,
+        "min": 4,
+        "max": 6
+      },
+      "B": {
+        "n": 3,
+        "mean": 7,
+        "sd": 2,
+        "min": 5,
+        "max": 9
+      },
+      "deltaBminusA": 2.333333333333333,
+      "relDeltaPct": 50,
+      "better": "",
+      "nonOverlapping": false
+    },
+    {
+      "metric": "feedbackRounds",
+      "label": "Feedback rounds",
+      "direction": 0,
+      "A": {
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "max": 0
+      },
+      "B": {
+        "n": 3,
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "max": 1
+      },
+      "deltaBminusA": 1,
+      "relDeltaPct": null,
+      "better": "",
+      "nonOverlapping": true
+    }
+  ]
+}

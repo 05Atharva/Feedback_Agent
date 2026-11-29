@@ -1,0 +1,48 @@
+{
+  "app": "app-7020",
+  "scores": {
+    "ui_visual": {
+      "score": 4,
+      "evidence": "Clean, consistent design: coloured-dot summary cards, donut with % legend, an over-budget pill plus red bar, labelled two-row filter grid, and notes shown under descriptions in the transaction table. Categories use side-by-side expense and income cards. Budgets show 'OVER BY' instead of a negative remaining. Nits: dashboard budget progress shows no % used, the filter grid leaves dead space on the second row, and the income categories card is mostly empty whitespace."
+    },
+    "ui_responsive": {
+      "score": 5,
+      "evidence": "Mobile: a sticky top bar with four always-visible tabs, the filter grid collapses to two columns, transaction rows become tidy cards (name/amount, category/type, date/actions), and budget cards and the chart fit. Nothing is truncated or overflowing in any of the 4 mobile captures."
+    },
+    "ux_states": {
+      "score": 5,
+      "evidence": "ui.tsx has EmptyState and ErrorAlert (with retry), plus LoadingBlock. The dashboard handles a month-empty-but-trend-has-data state separately and dims while refetching (aria-busy). useQuery threads an AbortSignal so stale requests are cancelled. Export fetches a blob with a loading state and an error toast. A 409 CONFLICT is shown both as a field error and as a toast. Toast placement adapts so it never covers modal buttons. Recharts loads lazily under a Suspense fallback. Field-level form-error is rendered in FormField and BudgetForm."
+    },
+    "fe_architecture": {
+      "score": 4,
+      "evidence": "API split into client.ts (request/ApiError), index.ts (resource methods with AbortSignal), types.ts. useQuery, useCategories and useDebounced hooks. Shared Money, FormField, MonthSelect and Charts components, with charts lazy-loaded. Offsetting nits: useQuery suppresses exhaustive-deps via eslint-disable, and pages/Transactions.tsx is 334 lines."
+    },
+    "be_architecture": {
+      "score": 4,
+      "evidence": "db/ (connection, schema), validation/ (per-resource plus query.ts and common Issues helpers), repositories/, routes/, middleware/error.ts, csv.ts. Typed ErrorCode union. Business checks such as assertCategoryMatches and patch merging live in route handlers; there is no service layer. The error middleware is careful (URIError maps to 404, any 4xx maps to the envelope, 500 logs only the message)."
+    },
+    "validation_robustness": {
+      "score": 4,
+      "evidence": "hiddenPassRate 0.991. Thorough: null handling per field, repeated query params rejected, a Unicode-aware js_lower SQL function for q, escaped LIKE, page overflow guarded, and validationError never emits empty details. Rough edge: the category existence and type check runs only after field validation passes, so a body with several problems plus a bad category does not report all fields in one response."
+    },
+    "test_quality": {
+      "score": 5,
+      "evidence": "374 passing tests (most in the cohort), 94.6% lines, test/prod ratio 0.63. acceptance.test.ts loops over every write and query endpoint asserting 400 + VALIDATION_ERROR + non-empty, well-formed details, plus JSON content type and empty 204 bodies. A dedicated validation.test.ts covers the validators. Client page tests cover Transactions (14 cases), Budgets, Categories and Dashboard with real user flows."
+    },
+    "docs_dx": {
+      "score": 4,
+      "evidence": "README is good: scripts, env vars including CLIENT_DIST and API_PORT, seed semantics, a server architecture table and an API summary. Root DECISIONS.md is detailed. However, the client section of the README just says 'See client/ for details', and client/DECISIONS.md is stale. It describes a 'fixed bottom tab bar' and filter labels 'Filter by type' that contradict the root DECISIONS and the shipped UI, which has a top bar and 'Show'/'Group' labels."
+    }
+  },
+  "strengths": [
+    "Most extensive and systematic test suite (cross-endpoint error-envelope acceptance tests)",
+    "Best async UX handling: abortable requests, export feedback, lazy charts",
+    "Excellent mobile layout"
+  ],
+  "weaknesses": [
+    "Stale, contradictory client/DECISIONS.md",
+    "Category check not merged into the multi-field validation result",
+    "Business logic in route handlers"
+  ],
+  "calibration_notes": "First pass gave fe_architecture a 5 for AbortSignal plumbing and lazy charts. Lowered to 4 in calibration because its hook needs an exhaustive-deps suppression, which 2174's identity-keyed hook avoids, and the two front ends are otherwise equivalent. Kept ux_states at 5 as the only app with cancellation plus export error feedback plus dual conflict display."
+}

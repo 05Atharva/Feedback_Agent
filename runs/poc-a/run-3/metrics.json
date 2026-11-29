@@ -1,0 +1,214 @@
+{
+  "runDir": "runs/poc-a/run-3",
+  "measuredAt": "2026-11-29T16:44:12.452Z",
+  "steps": {
+    "install": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\nadded 512 packages in 43s\n\n",
+      "ms": 45082
+    },
+    "build": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> ledgerly@1.0.0 build\n> npm run build -w @ledgerly/client && npm run build -w @ledgerly/server\n\n\n> @ledgerly/client@1.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.0 building client environment for production...\ntransforming...\n✓ 651 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.76 kB │ gzip:   0.46 kB\ndist/assets/index-4N7pitd5.css   20.02 kB │ gzip:   4.96 kB\ndist/assets/index-DqrxREpw.js   307.20 kB │ gzip:  95.19 kB\ndist/assets/Charts-BGyCv5Nv.js  453.91 kB │ gzip: 127.39 kB\n\n✓ built in 737ms\n\n> @ledgerly/server@1.0.0 build\n> tsc -p tsconfig.build.json\n\n\n",
+      "ms": 19366
+    },
+    "typecheck": {
+      "ok": true,
+      "exitCode": 0,
+      "errors": 0,
+      "tail": "\n> ledgerly@1.0.0 typecheck\n> npm run typecheck -w @ledgerly/server && npm run typecheck -w @ledgerly/client\n\n\n> @ledgerly/server@1.0.0 typecheck\n> tsc --noEmit\n\n\n> @ledgerly/client@1.0.0 typecheck\n> tsc --noEmit\n\n\n",
+      "ms": 14271
+    },
+    "ownLint": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> ledgerly@1.0.0 lint\n> npm run lint -w @ledgerly/server && npm run lint -w @ledgerly/client\n\n\n> @ledgerly/server@1.0.0 lint\n> eslint .\n\n\n> @ledgerly/client@1.0.0 lint\n> eslint .\n\n\n",
+      "ms": 19677
+    },
+    "sharedLint": {
+      "ok": true,
+      "files": 76,
+      "errors": 0,
+      "warnings": 26,
+      "complexityViolations": 10,
+      "longFunctions": 12,
+      "explicitAny": 0,
+      "byRule": {
+        "max-lines-per-function": 12,
+        "complexity": 10,
+        "parse": 1,
+        "react-hooks/exhaustive-deps": 1,
+        "max-params": 2
+      },
+      "ms": 6158
+    },
+    "loc": {
+      "ok": true,
+      "prodFiles": 54,
+      "testFiles": 18,
+      "prodLoc": 3835,
+      "testLoc": 2411,
+      "serverProdLoc": 1596,
+      "clientProdLoc": 2239,
+      "testToProdRatio": 0.629,
+      "docs": {
+        "readme": true,
+        "decisions": true
+      },
+      "ms": 61
+    },
+    "duplication": {
+      "ok": true,
+      "duplicatedLinesPct": 2.03,
+      "clones": 10,
+      "duplicatedLines": 110,
+      "ms": 4012
+    },
+    "ownTests": {
+      "ok": true,
+      "exitCode": 0,
+      "passed": 374,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "total": 374,
+      "coverage": {
+        "lines": 94.6,
+        "statements": 93.3,
+        "branches": 87.7,
+        "functions": 93.4
+      },
+      "coverageByArea": {
+        "server": {
+          "lines": 96.34,
+          "branches": 92.41
+        },
+        "client": {
+          "lines": 92.65,
+          "branches": 83.66
+        }
+      },
+      "tail": "/Lenovo/Desktop/Projects/Feedback_Agent/runs/poc-a/run-3/app/server\n      Coverage enabled with v8\n\n\n Test Files  8 passed (8)\n      Tests  305 passed (305)\n   Start at  22:16:06\n   Duration  9.63s (tests 47%, transform 27%, import 23%, worker 3%)\n\n % Coverage report from v8\n\n=============================== Coverage summary ===============================\nStatements   : 95.86% ( 673/702 )\nBranches     : 92.41% ( 402/435 )\nFunctions    : 98.66% ( 148/150 )\nLines        : 96.34% ( 606/629 )\n================================================================================\n\n> @ledgerly/client@1.0.0 test:coverage\n> vitest run --coverage\n\n\n RUN  v5.1.2 C:/Users/Lenovo/Desktop/Projects/Feedback_Agent/runs/poc-a/run-3/app/client\n      Coverage enabled with v8\n\n\n Test Files  7 passed (7)\n      Tests  69 passed (69)\n   Start at  22:16:21\n   Duration  17.39s (environment 43%, tests 35%, setup 9%, transform 8%, import 4%, worker 2%)\n\n % Coverage report from v8\n\n=============================== Coverage summary ===============================\nStatements   : 90.46% ( 598/661 )\nBranches     : 83.66% ( 425/508 )\nFunctions    : 90.12% ( 219/243 )\nLines        : 92.65% ( 517/558 )\n================================================================================\n\n(node:217400) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:218336) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:218196) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:209504) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:218248) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:218144) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:218552) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nNot implemented: navigation to another Document\n",
+      "ms": 38446
+    },
+    "hiddenTests": {
+      "ok": true,
+      "byProject": {
+        "api": {
+          "passed": 68,
+          "failed": 0,
+          "skipped": 0,
+          "total": 68
+        },
+        "contract": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "total": 12
+        },
+        "e2e": {
+          "passed": 29,
+          "failed": 1,
+          "skipped": 0,
+          "total": 30
+        }
+      },
+      "passed": 109,
+      "total": 110,
+      "passRate": 0.9909,
+      "failures": [
+        {
+          "project": "e2e",
+          "file": "e2e/flows.spec.ts",
+          "title": "pagination shows 20 per page",
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('transaction-row')\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m20\u001b[39m\nTimeout:  6000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 6000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('transaction-row')\u001b[22m\n\u001b[2m    10 × locator resolved to 20 elements\u001b[22m\n\u001b[2m       - unex"
+        }
+      ],
+      "axeByRoute": [
+        {
+          "route": "/",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/transactions",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/categories",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        },
+        {
+          "route": "/budgets",
+          "counts": {
+            "critical": 0,
+            "serious": 0,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": []
+        }
+      ],
+      "axeTotals": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "ms": 248122
+    },
+    "seededUi": {
+      "ok": true,
+      "seedExitCode": 0,
+      "consoleErrors": {},
+      "consoleErrorCount": 0,
+      "lighthouse": {
+        "dashboard": {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "transactions": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "categories": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100
+        },
+        "budgets": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100
+        }
+      },
+      "lighthouseAvg": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "ms": 97648
+    }
+  }
+}

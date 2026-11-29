@@ -1,0 +1,239 @@
+{
+  "runDir": "runs/poc-b/run-1",
+  "measuredAt": "2026-11-29T16:19:01.411Z",
+  "steps": {
+    "install": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\nadded 565 packages in 27s\n\nnpm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated recharts@2.15.4: 1.x and 2.x branches are no longer active. Bump to Recharts v3 to receive latest features and bugfixes. See https://github.com/recharts/recharts/wiki/3.0-migration-guide\nnpm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.\n",
+      "ms": 29128
+    },
+    "build": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> build\n> npm run build -w server && npm run build -w client\n\n\n> @ledgerly/server@1.0.0 build\n> tsc -p tsconfig.build.json\n\n\n> client@1.0.0 build\n> tsc --noEmit && vite build\n\nvite v7.3.8 building client environment for production...\ntransforming...\n✓ 476 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                             0.60 kB │ gzip:  0.35 kB\ndist/assets/index-DqjCQK-W.css             24.44 kB │ gzip:  5.67 kB\ndist/assets/MoneyInput-DbZ9Bovy.js          0.50 kB │ gzip:  0.36 kB\ndist/assets/ProgressBar-5-GAcXYo.js         1.43 kB │ gzip:  0.74 kB\ndist/assets/useCategories-srFTTYft.js       3.95 kB │ gzip:  1.74 kB\ndist/assets/CategoriesPage-B0Mdzr6D.js      4.74 kB │ gzip:  1.98 kB\ndist/assets/BudgetsPage-BiA5fwmF.js         5.08 kB │ gzip:  2.04 kB\ndist/assets/DashboardPage-g77CDxlp.js       6.29 kB │ gzip:  2.33 kB\ndist/assets/money-DY-aO9yG.js               7.64 kB │ gzip:  3.24 kB\ndist/assets/index-BQIm6RHt.js              10.40 kB │ gzip:  3.97 kB\ndist/assets/TransactionsPage-NFWv_bXR.js   11.19 kB │ gzip:  3.76 kB\ndist/assets/charts-d3-DlI9QYn6.js          75.34 kB │ gzip: 23.47 kB\ndist/assets/charts-utils-KMo4TzYh.js       84.33 kB │ gzip: 28.87 kB\ndist/assets/react-BVT6b32u.js             164.08 kB │ gzip: 53.77 kB\ndist/assets/charts-D8MAEMhn.js            263.66 kB │ gzip: 60.62 kB\n✓ built in 3.82s\n\n",
+      "ms": 21112
+    },
+    "typecheck": {
+      "ok": true,
+      "exitCode": 0,
+      "errors": 0,
+      "tail": "\n> typecheck\n> npm run typecheck -w server && npm run typecheck -w client\n\n\n> @ledgerly/server@1.0.0 typecheck\n> tsc --noEmit\n\n\n> client@1.0.0 typecheck\n> tsc --noEmit\n\n\n",
+      "ms": 14140
+    },
+    "ownLint": {
+      "ok": true,
+      "exitCode": 0,
+      "tail": "\n> lint\n> npm run lint -w server && npm run lint -w client\n\n\n> @ledgerly/server@1.0.0 lint\n> eslint .\n\n\n> client@1.0.0 lint\n> eslint .\n\n\n",
+      "ms": 17660
+    },
+    "sharedLint": {
+      "ok": true,
+      "files": 74,
+      "errors": 0,
+      "warnings": 23,
+      "complexityViolations": 9,
+      "longFunctions": 12,
+      "explicitAny": 0,
+      "byRule": {
+        "max-lines-per-function": 12,
+        "complexity": 9,
+        "max-params": 2
+      },
+      "ms": 4929
+    },
+    "loc": {
+      "ok": true,
+      "prodFiles": 53,
+      "testFiles": 19,
+      "prodLoc": 3719,
+      "testLoc": 1860,
+      "serverProdLoc": 1453,
+      "clientProdLoc": 2266,
+      "testToProdRatio": 0.5,
+      "docs": {
+        "readme": true,
+        "decisions": true
+      },
+      "ms": 77
+    },
+    "duplication": {
+      "ok": true,
+      "duplicatedLinesPct": 1.51,
+      "clones": 6,
+      "duplicatedLines": 77,
+      "ms": 2632
+    },
+    "ownTests": {
+      "ok": true,
+      "exitCode": 0,
+      "passed": 188,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "total": 188,
+      "coverage": {
+        "lines": 97.9,
+        "statements": 97.9,
+        "branches": 91.5,
+        "functions": 89.8
+      },
+      "coverageByArea": {
+        "server": {
+          "lines": 99.73,
+          "branches": 98.75
+        },
+        "client": {
+          "lines": 96.73,
+          "branches": 85.65
+        }
+      },
+      "tail": "ping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\n⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\n\nstderr | src/components/LengthValidation.test.tsx > over-limit input is accepted by the field and rejected by validation > category Name over 40 characters shows an error and makes no API call\n⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\n⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\n\nstderr | src/App.test.tsx > App navigation > exposes the four navigation links inside the nav container\n⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\n⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\n\nstderr | src/components/FormLabels.test.tsx > form label association > transaction form labels resolve to form controls\n⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\n⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\n\n",
+      "ms": 46707
+    },
+    "hiddenTests": {
+      "ok": true,
+      "byProject": {
+        "api": {
+          "passed": 68,
+          "failed": 0,
+          "skipped": 0,
+          "total": 68
+        },
+        "contract": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "total": 12
+        },
+        "e2e": {
+          "passed": 26,
+          "failed": 4,
+          "skipped": 0,
+          "total": 30
+        }
+      },
+      "passed": 106,
+      "total": 110,
+      "passRate": 0.9636,
+      "failures": [
+        {
+          "project": "e2e",
+          "file": "e2e/quality.spec.ts",
+          "title": "no serious/critical axe violations on /",
+          "error": "Error: [\"serious:aria-prohibited-attr\",\"serious:svg-img-alt\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m"
+        },
+        {
+          "project": "e2e",
+          "file": "e2e/quality.spec.ts",
+          "title": "no serious/critical axe violations on /transactions",
+          "error": "Error: [\"serious:aria-prohibited-attr\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+        },
+        {
+          "project": "e2e",
+          "file": "e2e/quality.spec.ts",
+          "title": "no serious/critical axe violations on /categories",
+          "error": "Error: [\"serious:aria-prohibited-attr\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+        },
+        {
+          "project": "e2e",
+          "file": "e2e/quality.spec.ts",
+          "title": "no serious/critical axe violations on /budgets",
+          "error": "Error: [\"serious:aria-prohibited-attr\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+        }
+      ],
+      "axeByRoute": [
+        {
+          "route": "/",
+          "counts": {
+            "critical": 0,
+            "serious": 2,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": [
+            "aria-prohibited-attr",
+            "svg-img-alt"
+          ]
+        },
+        {
+          "route": "/transactions",
+          "counts": {
+            "critical": 0,
+            "serious": 1,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "route": "/categories",
+          "counts": {
+            "critical": 0,
+            "serious": 1,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "route": "/budgets",
+          "counts": {
+            "critical": 0,
+            "serious": 1,
+            "moderate": 0,
+            "minor": 0
+          },
+          "rules": [
+            "aria-prohibited-attr"
+          ]
+        }
+      ],
+      "axeTotals": {
+        "critical": 0,
+        "serious": 5,
+        "moderate": 0,
+        "minor": 0
+      },
+      "ms": 262445
+    },
+    "seededUi": {
+      "ok": true,
+      "seedExitCode": 0,
+      "consoleErrors": {},
+      "consoleErrorCount": 0,
+      "lighthouse": {
+        "dashboard": {
+          "performance": 99,
+          "accessibility": 96,
+          "bestPractices": 100
+        },
+        "transactions": {
+          "performance": 100,
+          "accessibility": 96,
+          "bestPractices": 100
+        },
+        "categories": {
+          "performance": 100,
+          "accessibility": 95,
+          "bestPractices": 100
+        },
+        "budgets": {
+          "performance": 100,
+          "accessibility": 96,
+          "bestPractices": 100
+        }
+      },
+      "lighthouseAvg": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 100
+      },
+      "ms": 100148
+    }
+  }
+}

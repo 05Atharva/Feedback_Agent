@@ -1,0 +1,48 @@
+{
+  "app": "app-A13A",
+  "scores": {
+    "ui_visual": {
+      "score": 4,
+      "evidence": "Desktop is polished: icon summary cards, donut with 'Total spent' centre, over-budget pills, a trend chart with a subtitle 'Six months ending November 2026', a single-row labelled filter bar, and 'Showing 1-20 of 125'. Nits: the categories page repeats an Expense or Income badge on every row inside groups already titled by type. The income/expense arrow icons point down/up, which is ambiguous."
+    },
+    "ui_responsive": {
+      "score": 3,
+      "evidence": "categories-mobile.png was captured at 812 px wide versus the 750 px of every other mobile capture. The page overflows horizontally at 375 px: the header bar stops short and the category card is cut off on the right, caused by the always-shown TypeBadge in rows. On the dashboard, budget names truncate ('Dining...'). Positives: bottom tab bar, a collapsible 'Filters' disclosure on transactions, and tidy transaction cards."
+    },
+    "ux_states": {
+      "score": 4,
+      "evidence": "Feedback.tsx gives ErrorBanner and LoadingState. EmptyState is present. Buttons keep the 'Save' label with a spinner while busy. A single replaceable toast is used (5 s success, 8 s error). Export uses a blob download with loading and error handling. A 409 duplicate budget is surfaced as a field error. The dashboard shows a single empty state with $0.00 cards. Mobile filters collapse into a disclosure."
+    },
+    "fe_architecture": {
+      "score": 4,
+      "evidence": "Typed API client plus types.ts. useQuery keys on fetcher identity (no lint suppression). useToast and useDebouncedValue hooks. Granular components (Pagination, Fields, Feedback, Charts, *FormModal). lib/ holds budget, download, money, dates and validation. TransactionsPage.tsx is 344 lines."
+    },
+    "be_architecture": {
+      "score": 4,
+      "evidence": "db/ (connection, schema, sql helpers), validation/ (primitives plus per resource, with the category finder injected so type checks join the issue list), repositories/ as classes, thin routes/. Typed ErrorCode union. Separate API and final error handlers, so Express's HTML error page never leaks. The schema includes a trigger enforcing type immutability. There is no service layer, but routes stay thin."
+    },
+    "validation_robustness": {
+      "score": 4,
+      "evidence": "hiddenPassRate 0.982 (about 2 hidden failures). Validation merges the category existence and type check into the same issue list. Strict digits-only query ints. Repeated params rejected. Notes trimmed with whitespace stored as null. A last-resort handler returns plain-text 400/404/500 without stacks. A DB trigger backs type immutability."
+    },
+    "test_quality": {
+      "score": 3,
+      "evidence": "metrics ownTests: 247 passed, 2 FAILED, so `npm test` exits non-zero and the suite is red as delivered. Otherwise strong: 96.9% lines, 95% branches, 99% functions. A qa-acceptance.test.ts (501 lines) checks trimming, length boundaries, every-invalid-field reporting and colour formats. A static.test.ts covers SPA serving. Seed tests inject a fixed 'today'. A failing suite is a reviewer-visible defect."
+    },
+    "docs_dx": {
+      "score": 4,
+      "evidence": "README is accurate (React 19, Vite 7, Tailwind 4, Express 5 match package.json). It covers quick start, scripts, env vars, seed --reset, and a server and client architecture tree. DECISIONS.md is very detailed (error shapes, query parsing, CSV, static serving). Docked a point because the documented `npm test` does not pass (2 failing tests)."
+    }
+  },
+  "strengths": [
+    "Highest branch and function coverage, with an extensive QA acceptance suite",
+    "Multi-field validation including the category check, plus a DB trigger for type immutability",
+    "Careful static-serving and error-page hardening"
+  ],
+  "weaknesses": [
+    "Own test suite fails (2 tests)",
+    "Categories page overflows horizontally on mobile",
+    "Redundant type badges in grouped category lists"
+  ],
+  "calibration_notes": "The only app with a mobile overflow, which is why it is the lowest on responsive (3). test_quality is 3 despite top coverage because a red suite is a blocking DX and test defect that no other app has. Validation sits with 42C6 at 4 because its check structure is as complete, with a slightly lower hidden pass rate."
+}
