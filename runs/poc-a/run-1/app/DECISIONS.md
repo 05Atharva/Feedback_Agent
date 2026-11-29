@@ -1,0 +1,26 @@
+# Decisions
+
+- [scaffold] Server is ESM (`"type": "module"`, NodeNext); relative imports use `.js` extensions.
+- [scaffold] Express 4 with `@types/express` 4.
+- [scaffold] Server `build` uses `tsconfig.build.json` (src only, no tests) to `server/dist/`; `typecheck` also covers `test/`.
+- [scaffold] Server tests live in `server/test/*.test.ts`; client tests are colocated `src/**/*.test.tsx`.
+- [scaffold] Client build is `tsc --noEmit && vite build`; vitest globals enabled in the client.
+- [scaffold] Tailwind v4 via `@tailwindcss/vite`; stylesheet is `client/src/index.css`.
+- [scaffold] SPA static serving and DB wiring are left to the server feature package.
+- [server] Transaction `notes`: empty or whitespace-only strings are stored as `null`; other values are stored as given (not trimmed). The 500-char limit applies to the submitted value.
+- [server] `q` search uses SQLite `lower()`/`instr()` (literal substring, `%` and `_` are not wildcards); case-insensitivity is ASCII-only for `q`. Category-name uniqueness is checked with Unicode-aware `toLowerCase()` in code, with a `lower(name)` unique index as backstop.
+- [server] Validation error `message` lists the invalid field names ("The request is invalid. Check: a, b."); per-field messages are in `details`.
+- [server] Budget POST checks body shape first (400 on all bad fields), then category existence/type (400 `categoryId`), then duplicates (409).
+- [server] PATCH with an empty body `{}` is accepted for categories and transactions and only refreshes `updatedAt`; PATCH budget requires `limitCents`.
+- [server] Export CSV ignores `page`/`pageSize`; other filter/sort params are validated exactly like the list endpoint. Content-Type is `text/csv; charset=utf-8`.
+- [server] Query params given more than once (arrays) or as objects are treated as invalid (400).
+- [server] Request body JSON larger than Express's default 100kb limit is a 400 `VALIDATION_ERROR`.
+- [server] Missing client build: non-API GETs return the JSON 404 error rather than crashing; `index.html` is looked up per request so building the client while the server runs works.
+- [server] `npm run seed` deletes ALL existing categories, transactions and budgets in `DB_PATH` and reseeds (ids restart at 1). Data is deterministic and dated relative to today; entries in the current month are clamped to today.
+- [server] Coverage excludes the process entry points `src/index.ts` and `src/seed.ts` (the seed logic itself lives in `src/seedData.ts` and is tested).
+- [client] Modal form submit button reads Save for create and edit; modal titles are 'New ...'/'Edit ...' so they never collide with the page-level 'Add ...' buttons.
+- [client] Filter controls are labelled Show, Group, From, To, Sort by and Search so getByLabel for Type, Category and Date only matches the form fields.
+- [client] Export CSV is an anchor with role=button, href and download pointing at /api/transactions/export.csv with the current filters and sort.
+- [client] The category color field is a native color input only (no hex text field) so the Color label maps to exactly one control.
+- [client] Over budget means percentUsed > 100; 80-100% shows an amber warning bar.
+- [client] Transactions use one responsive table (card layout below md) so each transaction renders exactly one transaction-row.

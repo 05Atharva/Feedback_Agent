@@ -1,0 +1,71 @@
+{
+  "runId": "poc-a-run-1",
+  "poc": "A",
+  "startedAt": "2026-11-28T18:32:04Z",
+  "finishedAt": "2026-11-28T19:35:27Z",
+  "agentCalls": [
+    {
+      "n": 1,
+      "agent": "backend-dev",
+      "purpose": "WP0 scaffold workspaces",
+      "parallelGroup": 1,
+      "totalTokens": 30012,
+      "toolUses": 15,
+      "durationMs": 462564
+    },
+    {
+      "n": 2,
+      "agent": "backend-dev",
+      "purpose": "WP1 full server API, seed, tests",
+      "parallelGroup": 2,
+      "totalTokens": 98483,
+      "toolUses": 44,
+      "durationMs": 432238
+    },
+    {
+      "n": 3,
+      "agent": "frontend-dev",
+      "purpose": "WP2 full client SPA, tests, screenshots",
+      "parallelGroup": 2,
+      "totalTokens": 138031,
+      "toolUses": 61,
+      "durationMs": 817078
+    },
+    {
+      "n": 4,
+      "agent": "qa-engineer",
+      "purpose": "WP3 Playwright acceptance pass + QA_REPORT",
+      "parallelGroup": 3,
+      "totalTokens": 91433,
+      "toolUses": 30,
+      "durationMs": 1071411
+    },
+    {
+      "n": 5,
+      "agent": "frontend-dev",
+      "purpose": "WP4 client fixes: D1 locator collisions + audit, D2, sidebar, filter layout, code-splitting",
+      "parallelGroup": 4,
+      "totalTokens": 57923,
+      "toolUses": 27,
+      "durationMs": 616304
+    },
+    {
+      "n": 6,
+      "agent": "backend-dev",
+      "purpose": "WP5 README cleanup (sonnet override; docs only)",
+      "parallelGroup": 4,
+      "totalTokens": 18448,
+      "toolUses": 8,
+      "durationMs": 38636
+    }
+  ],
+  "feedbackRounds": 0,
+  "selfReportedStatus": "complete",
+  "knownIssues": [
+    "Transactions text search (q) is case-insensitive for ASCII only (SQLite lower()); non-ASCII letters match case-sensitively",
+    "Dashboard chunk is 459 kB (Recharts), lazy-loaded only on /; main chunk 268 kB",
+    "WCAG AA colour contrast reviewed visually, not measured with tooling",
+    "On mobile the nav links are behind a menu button (collapsible nav allowed by spec §5.1)",
+    "Node prints the experimental-SQLite warning on start/seed (node:sqlite is still flagged experimental in Node 24)"
+  ]
+}
