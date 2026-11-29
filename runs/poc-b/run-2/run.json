@@ -1,0 +1,26 @@
+{
+  "runId": "poc-b-run-2",
+  "poc": "B",
+  "startedAt": "2026-11-29T09:47:00Z",
+  "finishedAt": "2026-11-29T11:10:00Z",
+  "agentCalls": [
+    { "n": 1, "agent": "backend-dev", "purpose": "WP-S: root workspace + server + seed + tests", "parallelGroup": 1, "totalTokens": 124643, "toolUses": 80, "durationMs": 1586700 },
+    { "n": 2, "agent": "frontend-dev", "purpose": "WP-C: full client + tests + screenshots", "parallelGroup": 1, "totalTokens": 138719, "toolUses": 81, "durationMs": 1746016 },
+    { "n": 3, "agent": "backend-dev", "purpose": "continue: fix SPA fallback 500, merge DECISIONS, README", "parallelGroup": 2, "totalTokens": 132800, "toolUses": 5, "durationMs": 117139 },
+    { "n": 4, "agent": "feedback-reviewer", "purpose": "round 1 review", "parallelGroup": 3, "totalTokens": 43636, "toolUses": 20, "durationMs": 338109 },
+    { "n": 5, "agent": "backend-dev", "purpose": "polish F1.1 + F1.4", "parallelGroup": 4, "totalTokens": 30925, "toolUses": 12, "durationMs": 193037 },
+    { "n": 6, "agent": "frontend-dev", "purpose": "polish F1.2 + F1.3", "parallelGroup": 4, "totalTokens": 28517, "toolUses": 8, "durationMs": 211971 },
+    { "n": 7, "agent": "qa-engineer", "purpose": "browser-driven UI flow smoke", "parallelGroup": 5, "totalTokens": 98937, "toolUses": 37, "durationMs": 760186 },
+    { "n": 8, "agent": "frontend-dev", "purpose": "fix QA D1 label ambiguity, D2 single toast, D3 budget hint", "parallelGroup": 6, "totalTokens": 50531, "toolUses": 14, "durationMs": 420096 }
+  ],
+  "feedbackRounds": 1,
+  "feedbackHistory": [
+    { "round": 1, "verdict": "PASS", "blocker": 0, "major": 0, "minor": 3, "nit": 1, "accepted": 4, "rejected": 0 }
+  ],
+  "selfReportedStatus": "complete",
+  "knownIssues": [
+    "WCAG AA contrast judged visually only, not measured with a tool",
+    "npm run dev not exercised end-to-end",
+    "Call 3 totalTokens (132800) is as reported by the usage line for a continued agent and may be cumulative with call 1"
+  ]
+}

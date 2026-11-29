@@ -1,0 +1,242 @@
+[
+  {
+    "id": "1d",
+    "name": "nav links navigate with seeded data and highlight active (aria-current)",
+    "status": "PASS",
+    "evidence": "Transactions aria-current=page; Categories aria-current=page; Budgets aria-current=null"
+  },
+  {
+    "id": "1e",
+    "name": "deep-link reload /categories and /budgets show data",
+    "status": "PASS",
+    "evidence": "/categories rows=11; /budgets rows=5"
+  },
+  {
+    "id": "3a",
+    "name": "Add category by labels -> toast + category-row",
+    "status": "PASS",
+    "evidence": "toast \"Category added\"; row \"QA Cat 300108\" visible; API color=#123abc"
+  },
+  {
+    "id": "3a2",
+    "name": "unscoped getByLabel(Name/Type/Color) on Category form is unambiguous",
+    "status": "PASS",
+    "evidence": "{\"Name\":1,\"Type\":1,\"Color\":1}"
+  },
+  {
+    "id": "3b",
+    "name": "empty name -> form-error next to field, no request",
+    "status": "PASS",
+    "evidence": "form-error \"Name is required\" inside Name field wrapper; mutating requests=0"
+  },
+  {
+    "id": "3c",
+    "name": "duplicate name same type -> visible server error",
+    "status": "PASS",
+    "evidence": "toast \"An expense category named \"QA CAT 300108\" already exists\"; inline \"An expense category named \"QA CAT 300108\" already exists\"; dialog stayed open"
+  },
+  {
+    "id": "3d",
+    "name": "same name, other type is allowed",
+    "status": "PASS",
+    "evidence": "toast \"Category added\"; 2 rows named QA Cat 300108"
+  },
+  {
+    "id": "3e",
+    "name": "Edit (aria-label Edit): Type disabled, rename, Save",
+    "status": "PASS",
+    "evidence": "Type disabled=true; toast \"Category updated\"; row renamed to \"QA Renamed 300108\""
+  },
+  {
+    "id": "3f",
+    "name": "Delete unused category -> Confirm -> row gone",
+    "status": "PASS",
+    "evidence": "toast \"Category deleted\"; row gone"
+  },
+  {
+    "id": "3g",
+    "name": "Delete category in use -> CATEGORY_IN_USE message visible",
+    "status": "PASS",
+    "evidence": "server msg \"Category is used by transactions or budgets and cannot be deleted\" shown in toast; row still present"
+  },
+  {
+    "id": "4a",
+    "name": "Category options only of selected type (switch type)",
+    "status": "PASS",
+    "evidence": "expense=8 [Dining Out,Entertainment,Groceries,Health,Housing,Shopping,Transport,Utilities]; income=3 [Freelance,Interest,Salary]"
+  },
+  {
+    "id": "4b",
+    "name": "unscoped getByLabel(Type/Category/Date) ambiguity with page filters (strict mode)",
+    "status": "PASS",
+    "evidence": "{\"Type\":1,\"Amount\":1,\"Category\":1,\"Date\":1,\"Description\":1,\"Notes\":1}"
+  },
+  {
+    "id": "4c",
+    "name": "invalid amounts 0 / abc / 1.234 -> form-error, no request",
+    "status": "PASS",
+    "evidence": "\"0\" -> \"Amount must be greater than 0\"; \"abc\" -> \"Enter a valid amount, e.g. 12.50\"; \"1.234\" -> \"Amount can have at most 2 decimal places\"; \"\" -> \"Amount is required\""
+  },
+  {
+    "id": "4d",
+    "name": "required fields empty -> multiple form-errors, no request",
+    "status": "PASS",
+    "evidence": "errors: Amount is required / Category is required / Description is required"
+  },
+  {
+    "id": "4e",
+    "name": "create \"12.50\" -> $12.50 in row + toast; search-input finds it",
+    "status": "PASS",
+    "evidence": "toast \"Transaction added\"; row \"Nov 29, 2026 QA lunch 300108 qa notes, with comma and \"quotes\" Groceries Expense $12.50 \"; API amountCents=1250 date=2026-11-29"
+  },
+  {
+    "id": "4f",
+    "name": "Edit pre-fills; Save updates amount",
+    "status": "PASS",
+    "evidence": "prefill {\"Type\":\"expense\",\"Amount\":\"12.50\",\"Category\":\"Groceries\",\"Date\":\"2026-11-29\",\"Description\":\"QA lunch 300108\",\"Notes\":\"qa notes, with comma and \\\"quotes\\\"\"}; toast \"Transaction updated\"; row shows $1,234.50"
+  },
+  {
+    "id": "4g",
+    "name": "Cancel closes edit modal without change",
+    "status": "PASS",
+    "evidence": "dialog closed, no request, description unchanged"
+  },
+  {
+    "id": "4h",
+    "name": "Delete -> confirm dialog Cancel keeps; Confirm removes + toast",
+    "status": "PASS",
+    "evidence": "toast \"Transaction deleted\"; row gone; empty-state (filtered) shown=true"
+  },
+  {
+    "id": "4i",
+    "name": "filter-type \"\", expense, income",
+    "status": "PASS",
+    "evidence": "expense: total 154, rows 20; income: total 16, rows 16; (all): total 170, rows 20"
+  },
+  {
+    "id": "4j",
+    "name": "category filter",
+    "status": "PASS",
+    "evidence": "Dining Out: UI total 28 == API; rows on page 20"
+  },
+  {
+    "id": "4k",
+    "name": "date-range filter (filter-from / filter-to)",
+    "status": "PASS",
+    "evidence": "2026-09-01..2026-09-28: total 30 (UI matches API), rows 20"
+  },
+  {
+    "id": "4l",
+    "name": "search-input filters (debounced) and no-match empty state",
+    "status": "PASS",
+    "evidence": "\"coffee\": total 7, rows 7; nonsense query -> empty-state \"No matching transactions Try changing or clearing the filters.\""
+  },
+  {
+    "id": "4m",
+    "name": "sort control orders rows (amount asc / desc, date asc)",
+    "status": "PASS",
+    "evidence": "amount asc ok; -amount desc ok; date asc: first row = oldest"
+  },
+  {
+    "id": "4n",
+    "name": "pagination next/prev (20 per page)",
+    "status": "PASS",
+    "evidence": "total 170; page1 rows 20; page2 label \"21–40\"; prev restores; last page (9) has 10 rows, next disabled"
+  },
+  {
+    "id": "4o",
+    "name": "Export CSV: download, exact header, reflects active filter",
+    "status": "PASS",
+    "evidence": "file \"transactions.csv\"; header exact; income filter -> 16 rows == total 16; unfiltered -> 170 rows (not paginated to 20); toast \"CSV export downloaded\""
+  },
+  {
+    "id": "5a",
+    "name": "month-select defaults to current month (YYYY-MM)",
+    "status": "PASS",
+    "evidence": "month-select value=2026-11; budget-rows=5"
+  },
+  {
+    "id": "5b",
+    "name": "Add budget: only expense categories offered; Save -> budget-row with limit/spent/remaining/progress",
+    "status": "PASS",
+    "evidence": "offered 4 expense cats, no income; toast \"Budget added\"; row \"QA Budget Cat 300108 0% used Limit $250.00 Spent $0.00 Remaining $250.00\"; progressbar aria-valuenow=0"
+  },
+  {
+    "id": "5c",
+    "name": "duplicate budget (category+month) -> visible error",
+    "status": "PASS",
+    "evidence": "toast \"A budget for this category already exists for 2026-11\"; inline \"A budget for this category already exists for 2026-11\"; also: UI hides already-budgeted categories from the dropdown"
+  },
+  {
+    "id": "5d",
+    "name": "Edit limit",
+    "status": "PASS",
+    "evidence": "toast \"Budget updated\"; row shows $300.00"
+  },
+  {
+    "id": "5e",
+    "name": "seeded budget-rows show limit/spent/remaining; over-budget styled distinctly (if any)",
+    "status": "PASS",
+    "evidence": "rows 7/7 (API); first \"Dining Out\" limit $192.00 spent $177.82 remaining $14.18; over-budget in API: 1"
+  },
+  {
+    "id": "5f",
+    "name": "month-select change reloads budgets",
+    "status": "PASS",
+    "evidence": "2026-10: 1 budget rows (matches API)"
+  },
+  {
+    "id": "5g",
+    "name": "Delete budget -> Confirm",
+    "status": "PASS",
+    "evidence": "toast \"Budget deleted\"; row gone"
+  },
+  {
+    "id": "6a",
+    "name": "summary-income/expense/net formatted & equal to GET /api/summary (current month)",
+    "status": "PASS",
+    "evidence": "income $5,216.80, expense $3,108.30, net $2,108.50 (== API 521680/310830/210850 cents)"
+  },
+  {
+    "id": "6b",
+    "name": "month-select changes the data",
+    "status": "PASS",
+    "evidence": "2026-11 expense $3,108.30 -> 2026-10 expense $2,960.84 (API $2,960.84); Next month button returns to 2026-11"
+  },
+  {
+    "id": "6c",
+    "name": "charts render (svg present) + legend + budget progress + trend",
+    "status": "PASS",
+    "evidence": "recharts svg=4; pie sectors=16; trend bars=12; legend items=8; progressbars=6"
+  },
+  {
+    "id": "7a",
+    "name": "Tab reaches nav links and Add buttons; focus visible",
+    "status": "PASS",
+    "evidence": "reached by Tab: nav x4, Add transaction/category/budget; focus indicator: Dashboard:ring, Transactions:ring, Categories:ring, Budgets:ring, Add transaction:ring"
+  },
+  {
+    "id": "7b",
+    "name": "modal closes with Escape (Transactions/Categories/Budgets, confirm dialog); focus returns",
+    "status": "PASS",
+    "evidence": "Add transaction: focus-in-dialog=true, Esc closes, focus returns to \"Add transaction\"; Add category: focus-in-dialog=true, Esc closes, focus returns to \"Add category\"; Add budget: focus-in-dialog=true, Esc closes, focus returns to \"Add budget\"; confirm dialog closes on Escape: true"
+  },
+  {
+    "id": "7c",
+    "name": "form submit via Enter key in modal; Tab cycles inside modal",
+    "status": "PASS",
+    "evidence": "Enter submits (validation shown); 12 Tabs stay inside dialog (focus trap)"
+  },
+  {
+    "id": "8",
+    "name": "mobile 375px: no horizontal scroll on each route, nav reachable",
+    "status": "PASS",
+    "evidence": "/: scrollWidth 375/375, nav link in viewport=true; /transactions: scrollWidth 375/375, nav link in viewport=true; /categories: scrollWidth 375/375, nav link in viewport=true; /budgets: scrollWidth 375/375, nav link in viewport=true; modal open no h-scroll=true"
+  },
+  {
+    "id": "console",
+    "name": "no uncaught page errors / console errors",
+    "status": "PASS",
+    "evidence": "none (excluding expected 4xx resource loads)"
+  }
+]
