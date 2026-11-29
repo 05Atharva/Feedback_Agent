@@ -1,0 +1,111 @@
+{
+  "runId": "poc-b-run-1",
+  "poc": "B",
+  "startedAt": "2026-11-29T06:03:36Z",
+  "finishedAt": "2026-11-29T08:14:10Z",
+  "agentCalls": [
+    {
+      "n": 1,
+      "agent": "backend-dev",
+      "purpose": "WP1 root workspace + API + seed + server tests",
+      "parallelGroup": 1,
+      "totalTokens": 101609,
+      "toolUses": 40,
+      "durationMs": 745418
+    },
+    {
+      "n": 2,
+      "agent": "frontend-dev",
+      "purpose": "WP2 SPA 4 pages + client tests + screenshots",
+      "parallelGroup": 1,
+      "totalTokens": 150408,
+      "toolUses": 80,
+      "durationMs": 1401800
+    },
+    {
+      "n": 3,
+      "agent": "feedback-reviewer",
+      "purpose": "feedback round 1",
+      "parallelGroup": 2,
+      "totalTokens": 37660,
+      "toolUses": 13,
+      "durationMs": 171215
+    },
+    {
+      "n": 4,
+      "agent": "backend-dev",
+      "purpose": "post-loop: grammar nit, docs merge, spec self-review",
+      "parallelGroup": 3,
+      "totalTokens": 27520,
+      "toolUses": 10,
+      "durationMs": 76680
+    },
+    {
+      "n": 5,
+      "agent": "frontend-dev",
+      "purpose": "post-loop: donut animation, sidebar height, test warnings, code splitting (BLOCKED)",
+      "parallelGroup": 3,
+      "totalTokens": 53728,
+      "toolUses": 36,
+      "durationMs": 2079576
+    },
+    {
+      "n": 6,
+      "agent": "frontend-dev",
+      "purpose": "post-reboot: verify/finish fix wave (donut, sidebar, test warnings, code splitting), screenshots",
+      "parallelGroup": 4,
+      "totalTokens": 38135,
+      "toolUses": 20,
+      "durationMs": 287915
+    },
+    {
+      "n": 7,
+      "agent": "qa-engineer",
+      "purpose": "Playwright UI smoke of \u00a75.7 + API edge probes (detection only)",
+      "parallelGroup": 5,
+      "totalTokens": 83569,
+      "toolUses": 23,
+      "durationMs": 487423
+    },
+    {
+      "n": 8,
+      "agent": "frontend-dev",
+      "purpose": "fix QA D1 Color label association, maxLength alignment, label tests",
+      "parallelGroup": 6,
+      "totalTokens": 20897,
+      "toolUses": 6,
+      "durationMs": 83721
+    },
+    {
+      "n": 9,
+      "agent": "frontend-dev",
+      "purpose": "remove hard maxLength truncation so over-limit input shows field errors; tests",
+      "parallelGroup": 7,
+      "totalTokens": 21976,
+      "toolUses": 10,
+      "durationMs": 81194
+    }
+  ],
+  "feedbackRounds": 1,
+  "feedbackHistory": [
+    {
+      "round": 1,
+      "verdict": "PASS",
+      "blocker": 0,
+      "major": 0,
+      "minor": 2,
+      "nit": 1,
+      "accepted": 3,
+      "rejected": 0
+    }
+  ],
+  "selfReportedStatus": "complete",
+  "knownIssues": [
+    "React Router v6 future-flag warnings in client test output (harmless).",
+    "node:sqlite prints an ExperimentalWarning on server start (Node 24 runtime behaviour).",
+    "npm audit reports moderate/critical advisories in dev dependency tree; not investigated (no runtime network exposure beyond local server).",
+    "WCAG AA contrast chosen by hand (slate-600+/indigo-600+), not measured with a tool.",
+    "<input type=month> falls back to a text box in Firefox; not verified there.",
+    "Run was paused once for runaway vitest workers stuck in the OS kernel (required user approval to stop them and a machine reboot); vitest now capped at 2 forks in client config."
+  ]
+}
