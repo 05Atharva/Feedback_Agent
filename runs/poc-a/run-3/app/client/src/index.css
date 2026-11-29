@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-indigo-600;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-indigo-600;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+/* On phones a bottom sheet covers the tab bar, so keep toasts clear of its buttons. */
+@media (max-width: 767px) {
+  body[data-modal-open] .toast-stack {
+    top: 0;
+    bottom: auto;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "runId": "poc-a-run-3",
+  "poc": "A",
+  "startedAt": "2026-11-29T11:13:31Z",
+  "finishedAt": "2026-11-29T12:04:00Z",
+  "agentCalls": [
+    { "n": 1, "agent": "backend-dev", "purpose": "WP1 root files + full server (API, seed, tests, lint)", "parallelGroup": 1,
+      "totalTokens": 114979, "toolUses": 43, "durationMs": 670638 },
+    { "n": 2, "agent": "frontend-dev", "purpose": "WP2 full client SPA + client tests", "parallelGroup": 1,
+      "totalTokens": 138318, "toolUses": 72, "durationMs": 960365 },
+    { "n": 3, "agent": "qa-engineer", "purpose": "WP4a real-browser UI acceptance (Playwright)", "parallelGroup": 2,
+      "totalTokens": 94755, "toolUses": 29, "durationMs": 969416 },
+    { "n": 4, "agent": "qa-engineer", "purpose": "WP4b API conformance + scripts/env + non-functional review", "parallelGroup": 2,
+      "totalTokens": 102077, "toolUses": 28, "durationMs": 363061 },
+    { "n": 5, "agent": "backend-dev", "purpose": "WP5a (continue) fix QA API defects, CRLF CSV, grammar, merge DECISIONS", "parallelGroup": 3,
+      "totalTokens": 149096, "toolUses": 24, "durationMs": 261803 },
+    { "n": 6, "agent": "frontend-dev", "purpose": "WP5b (continue) fix QA UI defects D1-D3 + visual polish + code-split", "parallelGroup": 3,
+      "totalTokens": 178538, "toolUses": 19, "durationMs": 559106 }
+  ],
+  "feedbackRounds": 0,
+  "selfReportedStatus": "complete",
+  "knownIssues": [
+    "WCAG AA contrast not measured with a tool (visual review only); no axe audit",
+    "Native month/date inputs: Firefox renders type=month as plain text field",
+    "Vitest prints harmless node:sqlite ExperimentalWarning",
+    "totalTokens for continued agents (n=5, n=6) are as reported by the usage line and may be cumulative with the earlier call of the same agent"
+  ]
+}
